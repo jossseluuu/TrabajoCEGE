@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan financiero | CeutaPlay</title>
+    <meta name="description" content="Viabilidad económica de CeutaPlay 2027-2030: inversión, tarifas, volumen de reservas, gastos, punto muerto, cuenta de resultados, préstamo, VAN y TIR.">
+    <link rel="icon" type="image/png" href="img/marca/favicon.png">
+    <meta name="theme-color" content="#123d2a">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/tema.js"></script>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/finanzas.js" defer></script>
+    <script src="js/store.js" defer></script>
+    <script src="js/i18n.js" defer></script>
+    <script src="js/nav.js" defer></script>
+    <script src="js/viento.js" defer></script>
+    <script src="js/avisos.js" defer></script>
+    <script src="js/plan-financiero.js" defer></script>
+</head>
+<body class="fin-page">
+    <header class="navbar" id="site-header" data-pagina="finanzas"></header>
+
+    <main aria-labelledby="fin-title">
+        <header class="fin-hero">
+            <div class="container">
+                <span class="pildora">Plan económico-financiero</span>
+                <h1 id="fin-title">Viabilidad económica</h1>
+                <p class="lema">Previsión 2027-2030</p>
+                <p class="fin-intro">Cifras de la plantilla financiera de CeutaPlay. Todo se calcula en euros; en la web se paga con CeutaCoins (1 CC = 1 €).</p>
+                <nav class="fin-indice" aria-label="Apartados del plan">
+                    <a href="#resumen">Resumen</a>
+                    <a href="#tarifas">Tarifas</a>
+                    <a href="#volumen">Volumen y resultado</a>
+                    <a href="#gastos">Gastos</a>
+                    <a href="#punto-muerto">Punto muerto</a>
+                    <a href="#simulador">Simulador</a>
+                    <a href="#pyg">Pérdidas y ganancias</a>
+                    <a href="#financiacion">Inversión y préstamo</a>
+                    <a href="#ratios">Ratios</a>
+                    <a href="#van-tir">VAN y TIR</a>
+                </nav>
+            </div>
+        </header>
+
+        <div class="container fin-cuerpo">
+            <section id="resumen" class="fin-seccion" aria-labelledby="resumen-title">
+                <h2 id="resumen-title">Resumen</h2>
+                <div class="fin-kpis" id="fin-kpis"></div>
+            </section>
+
+            <section id="tarifas" class="fin-seccion" aria-labelledby="tarifas-title">
+                <h2 id="tarifas-title">Tarifas: lo que cuesta cada instalación</h2>
+                <p class="fin-nota">Precio de 1 hora en hora punta, en CeutaCoins. En hora valle (lunes a viernes antes de las 17:00) es un 20 % más barata. En las subastas de última hora se sale a mitad de precio.</p>
+                <div class="fin-tarifas" id="fin-tarifas"></div>
+                <details class="fin-tabla-detalle">
+                    <summary>Ver todas las instalaciones y su precio</summary>
+                    <div class="fin-tabla-wrap" id="fin-instalaciones"></div>
+                </details>
+            </section>
+
+            <section id="volumen" class="fin-seccion" aria-labelledby="volumen-title">
+                <h2 id="volumen-title">Volumen de reservas y resultado neto</h2>
+                <p class="fin-nota">El volumen crece un 15 % al año. El plan registra como ventas el importe total de las reservas que pasan por CeutaPlay.</p>
+                <div class="fin-grafico" id="graf-volumen"></div>
+                <h3>Volumen de 2027 por línea de servicio</h3>
+                <div class="fin-grafico" id="graf-lineas"></div>
+            </section>
+
+            <section id="gastos" class="fin-seccion" aria-labelledby="gastos-title">
+                <h2 id="gastos-title">Estructura de gastos 2027</h2>
+                <div id="gastos-reparto"></div>
+                <div class="fin-grafico" id="graf-gastos"></div>
+            </section>
+
+            <section id="punto-muerto" class="fin-seccion" aria-labelledby="pm-title">
+                <h2 id="pm-title">Punto muerto</h2>
+                <p class="fin-nota" id="pm-texto"></p>
+                <div class="fin-grafico" id="graf-pm"></div>
+            </section>
+
+            <section id="simulador" class="fin-seccion fin-simulador" aria-labelledby="sim-title">
+                <h2 id="sim-title">Simulador: ¿y si cambian las cifras?</h2>
+                <p class="fin-nota">Mueve los valores y mira cómo cambian el resultado y el punto muerto de 2027. Parte de las cifras del plan.</p>
+                <form class="fin-sim-form" id="sim-form">
+                    <label>Reservas al año <output id="sim-reservas-v"></output>
+                        <input type="range" id="sim-reservas" min="2000" max="10000" step="1">
+                    </label>
+                    <label>Precio medio por reserva <output id="sim-precio-v"></output>
+                        <input type="range" id="sim-precio" min="15" max="50" step="any">
+                    </label>
+                    <label>Costes fijos al año <output id="sim-fijos-v"></output>
+                        <input type="range" id="sim-fijos" min="60000" max="180000" step="any">
+                    </label>
+                    <button type="button" class="login-btn" id="sim-reset">Volver a las cifras del plan</button>
+                </form>
+                <div class="fin-kpis fin-kpis--sim" id="sim-resultado" aria-live="polite"></div>
+            </section>
+
+            <section id="pyg" class="fin-seccion" aria-labelledby="pyg-title">
+                <h2 id="pyg-title">Cuenta de pérdidas y ganancias</h2>
+                <div class="fin-tabla-wrap" id="tabla-pyg"></div>
+            </section>
+
+            <section id="financiacion" class="fin-seccion" aria-labelledby="fin-inv-title">
+                <h2 id="fin-inv-title">Inversión inicial y financiación</h2>
+                <div class="fin-dos">
+                    <div>
+                        <h3>Inversiones</h3>
+                        <div class="fin-tabla-wrap" id="tabla-inversiones"></div>
+                    </div>
+                    <div>
+                        <h3>Cómo se financia</h3>
+                        <div class="fin-tabla-wrap" id="tabla-financiacion"></div>
+                    </div>
+                </div>
+                <h3>Préstamo bancario</h3>
+                <p class="fin-nota" id="prestamo-texto"></p>
+                <div class="fin-grafico" id="graf-prestamo"></div>
+            </section>
+
+            <section id="ratios" class="fin-seccion" aria-labelledby="ratios-title">
+                <h2 id="ratios-title">Ratios</h2>
+                <div class="fin-tabla-wrap" id="tabla-ratios"></div>
+            </section>
+
+            <section id="van-tir" class="fin-seccion" aria-labelledby="van-title">
+                <h2 id="van-title">VAN y TIR</h2>
+                <div class="fin-kpis" id="van-kpis"></div>
+                <div class="fin-tabla-wrap" id="tabla-flujos"></div>
+                <p class="fin-nota fin-aviso" id="fin-fuente"></p>
+            </section>
+        </div>
+    </main>
+
+    <div class="fin-tooltip" id="fin-tooltip" role="tooltip" hidden></div>
+</body>
+</html>

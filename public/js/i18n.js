@@ -24,6 +24,7 @@ const I18n = (() => {
         "Reservar": "Book",
         "Subastas": "Auctions",
         "Comunidad": "Community",
+        "Plan financiero": "Financial plan",
         "Panel admin": "Admin panel",
         "Panel gestor": "Manager panel",
         "Iniciar sesión": "Log in",
@@ -49,6 +50,8 @@ const I18n = (() => {
 
         // portada
         "Tu próxima partida empieza": "Your next game starts",
+        "Reserva · Juega · Disfruta": "Book · Play · Enjoy",
+        "Tu deporte, en Ceuta": "Your sport, in Ceuta",
         "aquí.": "here.",
         "Deporte": "Sport",
         "Todos los deportes": "All sports",
@@ -239,6 +242,7 @@ const I18n = (() => {
         "Kayak": "Kayak",
         "Paddle surf": "Paddle surf",
         "Piragüismo": "Canoeing",
+        "Natación": "Swimming",
         "Reservar pádel": "Book padel",
         "Reservar tenis": "Book tennis",
         "Reservar fútbol": "Book football",
@@ -283,7 +287,7 @@ const I18n = (() => {
 
     // Párrafos con data-i18n="clave" (cómo funciona)
     const BLOQUES = {
-        "portada-intro": "Find padel, tennis and football facilities. Check their slots and book through CeutaPlay.",
+        "portada-intro": "Padel, tennis, football, swimming pools, kayak, paddle surf and canoeing: check slots and prices on CeutaPlay and book in one place.",
         "comunidad-ayuda": "Ask to join and the organiser decides. If you are accepted, the game appears in «My bookings». To open one of yours, tick «Open booking» when you <a href=\"reservas.html\">book</a>.",
         "cf-intro": "All the sports facilities of Ceuta in one place: private bookings, ICD municipal fields, last-minute auctions and a community to find people to play with.",
         "cf-paso1": "With your email and a password of at least 8 characters. You get <strong>1,000,000 CeutaCoins (CC)</strong> to try the platform: it is a payment simulation, 1 CC = €1.",

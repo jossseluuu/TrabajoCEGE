@@ -32,6 +32,7 @@ const Nav = (() => {
             { href: "reservas.html", texto: "Reservar", pagina: "reservas" },
             { href: `${base}#subastas`, texto: "Subastas" },
             { href: "comunidad.html", texto: "Comunidad", pagina: "comunidad" },
+            { href: "plan-financiero.html", texto: "Plan financiero", pagina: "finanzas" },
         ];
         if (usuario && !usuario.admin && Store.gestiona().length) {
             lista.push({ href: "gestor.html", texto: "Panel gestor", pagina: "gestor", clase: "nav-admin" });
@@ -92,7 +93,7 @@ const Nav = (() => {
         const abierto = header.classList.contains("menu-abierto");
         header.innerHTML = `
             <div class="container nav-content">
-                <a href="index.html" class="logo">CEUTA<span>PLAY</span></a>
+                <a href="index.html" class="logo" aria-label="CeutaPlay, inicio"><img class="logo-img logo-img--claro" src="img/marca/logo.png" alt="CeutaPlay" width="130" height="66"><img class="logo-img logo-img--oscuro" src="img/marca/logo-claro.png" alt="" aria-hidden="true" width="130" height="66"></a>
                 <button type="button" class="nav-toggle" data-nav="menu" aria-expanded="${abierto}"
                         aria-controls="nav-menu" aria-label="Abrir menú">☰</button>
                 <div class="nav-menu" id="nav-menu">
@@ -124,7 +125,7 @@ const Nav = (() => {
             footer = document.createElement("footer");
             footer.className = "footer footer-mini";
             footer.innerHTML = `<div class="container footer-content">
-                <a href="index.html" class="logo">CEUTA<span>PLAY</span></a>
+                <a href="index.html" class="logo" aria-label="CeutaPlay, inicio"><img class="logo-img" src="img/marca/logo-claro.png" alt="CeutaPlay" width="130" height="66"></a>
                 <p>© ${new Date().getFullYear()} CeutaPlay · Ceuta</p></div>`;
             document.body.append(footer);
         }
@@ -134,6 +135,7 @@ const Nav = (() => {
         enlaces.setAttribute("aria-label", "Información");
         enlaces.innerHTML = `
             <a href="como-funciona.html">Cómo funciona</a>
+            <a href="plan-financiero.html">Plan financiero</a>
             <a href="legal.html#privacidad">Privacidad</a>
             <a href="legal.html#cookies">Cookies</a>
             <a href="legal.html#condiciones">Condiciones de uso</a>

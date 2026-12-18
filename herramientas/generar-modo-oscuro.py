@@ -20,18 +20,21 @@ RAIZ = ':root[data-tema="oscuro"]'
 
 VARIABLES = """
     color-scheme: dark;
-    --primary: #3b82f6;
-    --primary-dark: #60a5fa;
-    --dark: #e5e7eb;
-    --text: #a3b0c2;
-    --light: #0b1120;
-    --white: #131c2f;
-    --border: #24314a;
-    --border-strong: #3a4a66;
-    --muted-bg: #1e293b;
-    --accent-bg: #16234a;
-    --accent-border: #1e40af;
-    --accent-text: #bfdbfe;
+    --primary: #4b8a3b;
+    --primary-dark: #9cc16f;
+    --dark: #eef0e6;
+    --text: #b4bfb0;
+    --light: #0d1813;
+    --white: #16261d;
+    --border: #26392d;
+    --border-strong: #3b5243;
+    --muted-bg: #1f3227;
+    --accent-bg: #1a3324;
+    --accent-border: #2f5a3a;
+    --accent-text: #cfe0b5;
+    --cp-verde: #cfe0b5;
+    --cp-beige: #0d1813;
+    --cp-tinte: #1f3227;
 """
 
 # color claro -> (fondo, borde, texto). None = se deja igual.
@@ -39,15 +42,15 @@ COLORES = {
     "white": ("var(--white)", "var(--border)", None),
     "#fff": ("var(--white)", "var(--border)", None),
     "#ffffff": ("var(--white)", "var(--border)", None),
-    "#f8fafc": ("#0f1729", "var(--border)", None),
-    "#f1f5f9": ("#1a2436", "var(--border)", None),
-    "#e2e8f0": ("#1e293b", "var(--border)", None),
-    "#cbd5e1": ("#334155", "var(--border-strong)", None),
-    "#94a3b8": ("#475569", "var(--border-strong)", "#a3b0c2"),
-    "#eff6ff": ("var(--accent-bg)", "var(--accent-border)", None),
-    "#dbeafe": ("#1e3a8a", "var(--accent-border)", None),
-    "#bfdbfe": ("#1e3a8a", "var(--accent-border)", None),
-    "#93c5fd": ("#1e40af", "#2563eb", None),
+    "#f8f6ee": ("#13221a", "var(--border)", None),
+    "#efebdf": ("#1b2c22", "var(--border)", None),
+    "#e6e1d1": ("#1f3227", "var(--border)", None),
+    "#d6d1bf": ("#2f4437", "var(--border-strong)", None),
+    "#9aa595": ("#4a5a4f", "var(--border-strong)", "#a3b0c2"),
+    "#edf2e3": ("var(--accent-bg)", "var(--accent-border)", None),
+    "#dbe7c7": ("#123d2a", "var(--accent-border)", None),
+    "#cfd8bf": ("#123d2a", "var(--accent-border)", None),
+    "#b7cf8a": ("#2f5a3a", "#123d2a", None),
     "#f0fdf4": ("#052e1a", "#166534", None),
     "#ecfdf5": ("#052e1a", "#166534", None),
     "#dcfce7": ("#064e3b", "#166534", None),
@@ -65,10 +68,10 @@ COLORES = {
     "#ede9fe": ("#2e1065", "#4c1d95", None),
     "#c4b5fd": ("#3b1d7a", "#6d28d9", None),
     # textos oscuros sobre tinte claro -> textos claros
-    "#0f172a": (None, None, "#e5e7eb"),
-    "#475569": (None, None, "#a3b0c2"),
-    "#64748b": (None, None, "#a3b0c2"),
-    "#1e3a8a": (None, None, "#bfdbfe"),
+    "#123d2a": (None, None, "#e5e7eb"),
+    "#4a5a4f": (None, None, "#a3b0c2"),
+    "#5d6b60": (None, None, "#a3b0c2"),
+    "#123d2a": (None, None, "#cfd8bf"),
     "#92400e": (None, None, "#fcd34d"),
     "#78350f": (None, None, "#fcd34d"),
     "#b45309": (None, None, "#fbbf24"),
@@ -87,7 +90,7 @@ FONDO_DARK = {
     ".auction-filter.active": "var(--primary)",
     ".auction-btn": "var(--primary)",
 }
-FONDO_DARK_DEFECTO = "#020617"
+FONDO_DARK_DEFECTO = "#0a140f"
 
 TOKEN = re.compile(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|\bwhite\b")
 
@@ -204,7 +207,7 @@ def main():
     trozos.append(f"""{RAIZ} img {{ filter: brightness(0.92); }}
 {RAIZ} iframe {{ filter: invert(0.9) hue-rotate(180deg); }}
 {RAIZ} .login-page {{ background: linear-gradient(140deg, #0f1a33, var(--light) 65%); }}
-{RAIZ} input, {RAIZ} select, {RAIZ} textarea {{ background-color: #0f1729; color: var(--dark); }}""")
+{RAIZ} input, {RAIZ} select, {RAIZ} textarea {{ background-color: #13221a; color: var(--dark); }}""")
     trozos.append(FIN)
     CSS.write_text(base + "\n" + "\n\n".join(trozos) + "\n", encoding="utf-8")
     print(f"Modo oscuro: {len(trozos) - 3} reglas generadas en {CSS.name}")

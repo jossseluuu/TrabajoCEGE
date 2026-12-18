@@ -9,6 +9,7 @@ const DEPORTES = [
     { nombre: "Kayak", icono: "🛶" },
     { nombre: "Paddle surf", icono: "🏄" },
     { nombre: "Piragüismo", icono: "🛶" },
+    { nombre: "Natación", icono: "🏊" },
 ];
 
 const CEUTA_KAYAK = {
@@ -27,7 +28,6 @@ const INSTALACIONES = [
     {
         id: 1,
         nombre: "Pádel La Marina",
-        precioPrueba: 20,
         ubicacion: "Parque Marítimo del Mediterráneo, Ceuta",
         mapa: "Pistas de pádel Parque Marítimo del Mediterráneo, Ceuta",
         puntoMapa: [35.89002, -5.30937],
@@ -40,7 +40,6 @@ const INSTALACIONES = [
     {
         id: 4,
         nombre: "Pádel Jardines de la Hípica",
-        precioPrueba: 15,
         ubicacion: "Avenida de España, s/n, Ceuta",
         mapa: "Jardines de la Hípica Centro Cultural del Ejército, Avenida de España, Ceuta",
         puntoMapa: [35.89432, -5.32768],
@@ -53,7 +52,6 @@ const INSTALACIONES = [
     {
         id: 5,
         nombre: "Pádel Loma Colmenar",
-        precioPrueba: 12,
         ubicacion: "Loma Colmenar, Ceuta",
         mapa: "Loma Colmenar, Ceuta",
         puntoMapa: [35.88034, -5.34032],
@@ -72,7 +70,6 @@ const INSTALACIONES = [
         deporte: "Fútbol",
         gestion: "icd", // instalación municipal: CeutaPlay tramita la reserva con el ICD
         pistas: ["Campo José Benoliel"],
-        precioPrueba: 45,
         detalle: "Campo federativo de césped artificial.",
         informacion: "https://www.opsa.es/portfolio-items/campo-de-futbol-jose-benoliel-ceuta/",
     },
@@ -86,7 +83,6 @@ const INSTALACIONES = [
         deporte: "Fútbol",
         gestion: "icd", // instalación municipal: CeutaPlay tramita la reserva con el ICD
         pistas: ["Pista de fútbol sala"],
-        precioPrueba: 12,
         detalle: "Pista polideportiva al aire libre utilizada para fútbol sala.",
         informacion: "https://elfarodeceuta.es/deportes/pistoletazo-salida-torneo-ua-ceuti-futbol-sala/",
     },
@@ -100,7 +96,6 @@ const INSTALACIONES = [
         deporte: "Fútbol",
         gestion: "icd", // instalación municipal: CeutaPlay tramita la reserva con el ICD
         pistas: ["Tuhami Al Lal", "Aiman Aomar"],
-        precioPrueba: 25,
         detalle: "Dos campos de fútbol 7 con césped artificial, iluminación y vestuarios.",
         informacion: "https://www.ceuta.es/gobiernodeceuta/index.php/noticia/21-deportes/10549-los-campos-de-futbol-7-que-la-ciudad-construye-en-el-principe-estaran-abiertos-en-abril",
     },
@@ -114,7 +109,6 @@ const INSTALACIONES = [
         deporte: "Fútbol",
         gestion: "icd", // instalación municipal: CeutaPlay tramita la reserva con el ICD
         pistas: ["Pista de fútbol sala"],
-        precioPrueba: 12,
         detalle: "Pista de barrio utilizada para fútbol sala y baloncesto.",
         informacion: "https://elfarodeceuta.es/actualidad/muro-pista-deportiva-poligono/",
     },
@@ -127,7 +121,6 @@ const INSTALACIONES = [
         deporte: "Fútbol",
         gestion: "icd", // instalación municipal: CeutaPlay tramita la reserva con el ICD
         pistas: ["Campo José Martínez Pirri"],
-        precioPrueba: 45,
         detalle: "Campo federativo conocido como el 54.",
         informacion: "https://mapcarta.com/W178424973",
     },
@@ -140,7 +133,6 @@ const INSTALACIONES = [
         deporte: "Fútbol",
         gestion: "icd", // instalación municipal: CeutaPlay tramita la reserva con el ICD
         pistas: ["Campo Emilio Cózar"],
-        precioPrueba: 25,
         detalle: "Campo federativo en la Ciudad del Fútbol de Ceuta.",
         informacion: "https://rffce.es/pnfg/NNws_ShwNewDup?cod_primaria=5000289&cod_secundaria=5000289&codigo=57116",
     },
@@ -154,7 +146,6 @@ const INSTALACIONES = [
         deporte: "Fútbol",
         gestion: "icd", // instalación municipal: CeutaPlay tramita la reserva con el ICD
         pistas: ["Pista polideportiva"],
-        precioPrueba: 15,
         detalle: "Pista polideportiva exterior junto al local social de la barriada.",
         informacion: "https://www.ceuta.es/gobiernodeceuta/index.php/noticia/6-fomento/13616-la-ciudad-concluye-las-obras-de-la-nueva-pista-deportiva-y-el-local-social-de-juan-xxiii",
     },
@@ -168,7 +159,6 @@ const INSTALACIONES = [
         deporte: "Fútbol",
         gestion: "icd", // instalación municipal: CeutaPlay tramita la reserva con el ICD
         pistas: ["Pista cubierta de fútbol sala"],
-        precioPrueba: 20,
         detalle: "Pabellón cubierto con gradas y pista de fútbol sala.",
         informacion: "https://icdceuta.es/polideportivo-cubierto-santa-amelia-ceuta/",
     },
@@ -181,7 +171,6 @@ const INSTALACIONES = [
         nombreMapa: "La Marina",
         deporte: "Tenis",
         pistas: ["Pista 1", "Pista 2"],
-        precioPrueba: 15,
         detalle: "2 pistas de tenis y vestuarios en el recinto.",
         informacion: "https://www.parquemaritimo.es/",
     },
@@ -193,7 +182,6 @@ const INSTALACIONES = [
         puntoMapa: [35.89146, -5.34387],
         deporte: "Tenis",
         pistas: ["Pista 1", "Pista 2", "Pista 3", "Pista 4", "Pista 5", "Pista 6"],
-        precioPrueba: 15,
         detalle: "6 pistas de tenis según el directorio de la RFET.",
         informacion: "https://www.rfet.es/es/club/cde-las-margaritas",
     },
@@ -206,7 +194,6 @@ const INSTALACIONES = [
         notaPuntoMapa: "Marcador orientativo en la avenida de los Reyes Católicos.",
         deporte: "Tenis",
         pistas: ["Pista 1", "Pista 2", "Pista 3"],
-        precioPrueba: 15,
         detalle: "3 pistas de tenis según el directorio de la RFET.",
         informacion: "https://www.rfet.es/es/club/club-tenis-perla-mediterraneo",
     },
@@ -218,7 +205,6 @@ const INSTALACIONES = [
         puntoMapa: [35.88734, -5.34567],
         deporte: "Tenis",
         pistas: ["Pista 1", "Pista 2", "Pista 3"],
-        precioPrueba: 15,
         detalle: "3 pistas de tenis según el directorio de la RFET.",
         informacion: "https://www.rfet.es/es/club/club-de-tenis-ceuta",
     },
@@ -228,7 +214,6 @@ const INSTALACIONES = [
         nombre: "Kayak con Ceuta Kayak",
         deporte: "Kayak",
         pistas: ["Kayak 1", "Kayak 2", "Kayak 3"],
-        precioPrueba: 12,
         detalle: "Alquiler de kayak en la Ribera. Turnos de prueba de una hora.",
     },
     {
@@ -237,7 +222,6 @@ const INSTALACIONES = [
         nombre: "Paddle surf con Ceuta Kayak",
         deporte: "Paddle surf",
         pistas: ["Tabla 1", "Tabla 2", "Tabla 3"],
-        precioPrueba: 15,
         detalle: "Alquiler de tablas de paddle surf. Turnos de prueba de una hora.",
     },
     {
@@ -246,10 +230,45 @@ const INSTALACIONES = [
         nombre: "Piragüismo con Ceuta Kayak",
         deporte: "Piragüismo",
         pistas: ["Piragua 1", "Piragua 2"],
-        precioPrueba: 14,
         detalle: "Alquiler de piragua en la Ribera. Turnos de prueba de una hora.",
     },
+    {
+        id: 19,
+        nombre: "Piscina Municipal Guillermo Molina",
+        ubicacion: "Complejo Deportivo Guillermo Molina, Ceuta",
+        mapa: "Complejo Deportivo Guillermo Molina, Ceuta",
+        puntoMapa: [35.88743, -5.31726],
+        notaPuntoMapa: "Marcador orientativo: ubicación exacta pendiente de confirmar con el ICD.",
+        deporte: "Natación",
+        gestion: "icd", // instalación municipal: CeutaPlay tramita la reserva con el ICD
+        pistas: ["Calle 1", "Calle 2", "Calle 3", "Calle 4"],
+        horario: Array.from({ length: 13 }, (_, index) => `${String(8 + index).padStart(2, "0")}:00`),
+        detalle: "Piscina climatizada del Instituto Ceutí de Deportes. Reserva de calle por persona y hora.",
+        informacion: "https://icdceuta.es/",
+    },
 ];
+
+// ---------------------------------------------------------------------
+// Tarifas en CeutaCoins (1 CC = 1 €)
+//
+// Precio por reserva (1 h en hora punta) de cada deporte. Sale de la hoja
+// INGRESOS de la plantilla financiera (precio unitario de cada línea de
+// servicio). Todas las instalaciones de un deporte cuestan lo mismo.
+// Si cambias algo aquí, regenera el catálogo del servidor:
+//   node herramientas/generar-catalogo.js
+// ---------------------------------------------------------------------
+const TARIFAS_CC = {
+    "Pádel": 40,
+    "Tenis": 40,
+    "Fútbol": 80,
+    "Paddle surf": 45,
+    "Piragüismo": 15,
+    "Kayak": 12,
+    "Natación": 5,
+};
+for (const i of INSTALACIONES) {
+    if (i.precioPrueba === undefined) i.precioPrueba = TARIFAS_CC[i.deporte] || 0;
+}
 
 // Fotos destinadas al formulario de reserva. El catálogo usa fichas de texto.
 const FOTOS_RESERVA = {
@@ -613,21 +632,21 @@ const SUBASTAS_DEMO = [
         instalacionId: 1,
         vendedor: "ana@ceutaplay.es",
         descripcion: "No puedo ir a mi reserva, la subasto. Incluye palas.",
-        precioSalida: 10,
-        incremento: 1,
+        precioSalida: 20,
+        incremento: 2,
         terminaEnMin: 90,
         partidoEnHoras: 4,
         pujas: [
-            { email: "luis@ceutaplay.es", cantidad: 12 },
-            { email: "marta@ceutaplay.es", cantidad: 14 },
+            { email: "luis@ceutaplay.es", cantidad: 24 },
+            { email: "marta@ceutaplay.es", cantidad: 28 },
         ],
     },
     {
         instalacionId: 6,
         vendedor: "lucia@ceutaplay.es",
         descripcion: "Me ha surgido un viaje. Pista de tenis cubierta.",
-        precioSalida: 8,
-        incremento: 1,
+        precioSalida: 20,
+        incremento: 2,
         terminaEnMin: 240,
         partidoEnHoras: 30,
         pujas: [],
@@ -636,13 +655,13 @@ const SUBASTAS_DEMO = [
         instalacionId: 3,
         vendedor: "ivan@ceutaplay.es",
         descripcion: "Pista de tenis para mañana por la mañana.",
-        precioSalida: 8,
-        incremento: 1,
+        precioSalida: 20,
+        incremento: 2,
         terminaEnMin: 20,
         partidoEnHoras: 18,
         pujas: [
-            { email: "ana@ceutaplay.es", cantidad: 9 },
-            { email: "paula@ceutaplay.es", cantidad: 10 },
+            { email: "ana@ceutaplay.es", cantidad: 22 },
+            { email: "paula@ceutaplay.es", cantidad: 26 },
         ],
     },
 ];

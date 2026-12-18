@@ -31,12 +31,16 @@ El código de Django sigue en el historial de git (commit `fb97ffb`) por si en e
 TrabajoGabi/
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml        ← publica main, dev y devep en GitHub Pages
+│       └── deploy.yml        ← publica la rama main en GitHub Pages
 ├── herramientas/
-│   └── generar-modo-oscuro.py← genera el modo oscuro al final de styles.css
+│   ├── generar-modo-oscuro.py← genera el modo oscuro al final de styles.css
+│   ├── generar-catalogo.js   ← catálogo de precios del servidor (catalogo.sql) desde data.js
+│   └── generar-finanzas.py   ← public/js/finanzas.js desde la plantilla financiera (.xls)
 ├── supabase/
 │   ├── schema.sql            ← base de datos del servidor (pegar en Supabase)
 │   ├── admin.sql             ← permisos de administrador y panel admin
+│   ├── catalogo.sql          ← precios y horarios de las pistas (generado)
+│   ├── datos-pitch.sql       ← datos de demostración para el pitch (se puede repetir)
 │   ├── plataforma.sql        ← reservas por tramos, CeutaCoins, privacidad, subastas, comunidad, gestores y RSC
 │   ├── seed.sql              ← datos ficticios para el servidor de pruebas (opcional)
 │   ├── generar-seed.js       ← genera seed.sql a partir de public/js/data.js
@@ -50,6 +54,7 @@ TrabajoGabi/
 │   ├── comunidad.html        ← partidos abiertos, jugadores y ranking
 │   ├── gestor.html           ← panel del gestor de una instalación
 │   ├── como-funciona.html    ← guía de uso y preguntas frecuentes
+│   ├── plan-financiero.html  ← plan económico-financiero 2027-2030
 │   ├── legal.html            ← aviso legal, privacidad, cookies y condiciones
 │   ├── manifest.webmanifest  ← datos de la app instalable
 │   ├── sw.js                 ← service worker (app instalable y sin conexión)
@@ -82,6 +87,23 @@ TrabajoGabi/
 │       ├── mapa.js, opiniones.js, portada.js
 └── README.md
 ```
+
+---
+
+## 🆕 Fase 5: identidad de marca, plan financiero y datos para el pitch
+
+- **🎨 Identidad CeutaPlay** (la de la presentación y el trabajo escrito): verde oscuro `#123D2A`, verde claro `#78A94B` y beige `#F4F1E7`; tipografía Montserrat y Caveat para las frases de acento («Tu deporte, en Ceuta»). Logo, favicon e iconos de la app en `public/img/marca/` y `public/img/app/`. El verde claro no tiene contraste suficiente para texto: se usa solo en rellenos e iconos.
+- **💶 Tarifas del plan financiero:** cada deporte cuesta lo que fija la hoja INGRESOS de la plantilla (en CeutaCoins, 1 CC = 1 €): pádel y tenis 40, fútbol 80, paddle surf 45, piragüismo 15, kayak 12 y natación 5. Están en `TARIFAS_CC` de `public/js/data.js`.
+- **🏊 Piscina del ICD:** nueva instalación municipal (natación) que se reserva por calle, como el resto de instalaciones del ICD.
+- **📊 Página «Plan financiero»** (`plan-financiero.html`): resumen, tarifas por instalación, volumen y resultado 2027-2030, gastos, punto muerto, simulador, cuenta de resultados, inversión y préstamo, ratios, VAN y TIR. Los datos salen del `.xls` con `python herramientas/generar-finanzas.py` (necesita `pip install xlrd`).
+- **🗄️ Datos de demostración:** `supabase/datos-pitch.sql` rellena el servidor con reservas de los últimos 7 días y las 2 próximas semanas, partidos abiertos, subastas de reventa variadas, subastas de última hora con pujas y subastas ya adjudicadas. Se puede ejecutar varias veces: borra lo que creó la vez anterior.
+
+### ✅ Antes del pitch (21-12-2026, 15:30)
+
+1. En el SQL Editor de Supabase ejecuta [`supabase/catalogo.sql`](supabase/catalogo.sql): el servidor pasa a cobrar las tarifas nuevas e incluye la piscina. Si no, la web mostraría un precio y el servidor cobraría el antiguo.
+2. Si el servidor aún no tiene los usuarios de ejemplo, ejecuta [`supabase/seed.sql`](supabase/seed.sql).
+3. **El 21, entre las 15:00 y las 15:10**, ejecuta [`supabase/datos-pitch.sql`](supabase/datos-pitch.sql). Las fechas se calculan desde ese momento y las subastas más cortas cierran a los 40-75 minutos, así que durante la demo habrá subastas a punto de cerrar y subastas de última hora vivas. Se puede repetir sin duplicar nada: úsalo para ensayar los días antes y relánzalo justo antes del pitch. El SQL Editor pedirá confirmar una «destructive operation» por los borrados: es lo esperado.
+4. Si cambias tarifas o instalaciones en `data.js`: `node herramientas/generar-catalogo.js` y vuelve a ejecutar `catalogo.sql`.
 
 ---
 
@@ -223,21 +245,9 @@ También se puede lanzar a mano: **Actions → Desplegar en GitHub Pages → Run
 
 ---
 
-## 🌿 Ver cada rama publicada
+## 🌿 Publicación
 
-Cada rama se publica en su propia carpeta del mismo sitio:
-
-| Rama    | Enlace                                               |
-|---------|------------------------------------------------------|
-| `main`  | <https://jossseluuu.github.io/TrabajoCEGE/>          |
-| `dev`   | <https://jossseluuu.github.io/TrabajoCEGE/dev/>      |
-| `devep` | <https://jossseluuu.github.io/TrabajoCEGE/devep/>    |
-
-Cualquier `push` a una de las tres ramas vuelve a publicar las tres (tarda uno o dos minutos). Detalles:
-
-- El archivo `.github/workflows/deploy.yml` tiene que ser **igual en las tres ramas**. Si se cambia en una, hay que llevar el cambio a las demás.
-- GitHub solo permite desplegar Pages desde `main`, por eso un push a `dev` o `devep` lanza el despliegue "desde main" (en la pestaña *Actions* verás dos ejecuciones: la del aviso y la del despliegue).
-- Para añadir otra rama, añádela en las dos listas de `deploy.yml` (`branches:` y el `for rama in ...`).
+Solo se publica la rama `main` en <https://jossseluuu.github.io/TrabajoCEGE/>. Las demás ramas no se despliegan.
 
 ---
 

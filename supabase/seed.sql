@@ -230,35 +230,35 @@ begin
 
     -- ---------- reservas (cobradas en CeutaCoins) ----------
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ana, 1, 'Pista 1', v_hoy + -40, '19:00', 90, public.precio_turno(20, v_hoy + -40, '19:00', 90),
+    values (v_ana, 1, 'Pista 1', v_hoy + -40, '19:00', 90, public.precio_turno(40, v_hoy + -40, '19:00', 90),
         false, false, 4, '', now() + interval '-43 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ana, -public.precio_turno(20, v_hoy + -40, '19:00', 90), 'reserva', 'Pádel La Marina · Pista 1', v_res, now() + interval '-43 days');
+    values (v_ana, -public.precio_turno(40, v_hoy + -40, '19:00', 90), 'reserva', 'Pádel La Marina · Pista 1', v_res, now() + interval '-43 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_karim, 4, 'Doble 1', v_hoy + -33, '18:00', 60, public.precio_turno(15, v_hoy + -33, '18:00', 60),
+    values (v_karim, 4, 'Doble 1', v_hoy + -33, '18:00', 60, public.precio_turno(40, v_hoy + -33, '18:00', 60),
         false, false, 4, '', now() + interval '-36 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_karim, -public.precio_turno(15, v_hoy + -33, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 1', v_res, now() + interval '-36 days');
+    values (v_karim, -public.precio_turno(40, v_hoy + -33, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 1', v_res, now() + interval '-36 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_lucia, 6, 'Pista 4', v_hoy + -27, '10:00', 120, public.precio_turno(15, v_hoy + -27, '10:00', 120),
+    values (v_lucia, 6, 'Pista 4', v_hoy + -27, '10:00', 120, public.precio_turno(40, v_hoy + -27, '10:00', 120),
         false, false, 4, '', now() + interval '-30 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_lucia, -public.precio_turno(15, v_hoy + -27, '10:00', 120), 'reserva', 'Club de Tenis y Pádel Loma Margarita · Pista 4', v_res, now() + interval '-30 days');
+    values (v_lucia, -public.precio_turno(40, v_hoy + -27, '10:00', 120), 'reserva', 'Club de Tenis y Pádel Loma Margarita · Pista 4', v_res, now() + interval '-30 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_paula, 7, 'Pista 2', v_hoy + -21, '09:30', 90, public.precio_turno(15, v_hoy + -21, '09:30', 90),
+    values (v_paula, 7, 'Pista 2', v_hoy + -21, '09:30', 90, public.precio_turno(40, v_hoy + -21, '09:30', 90),
         false, false, 4, '', now() + interval '-24 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_paula, -public.precio_turno(15, v_hoy + -21, '09:30', 90), 'reserva', 'Club de Tenis Perla del Mediterráneo · Pista 2', v_res, now() + interval '-24 days');
+    values (v_paula, -public.precio_turno(40, v_hoy + -21, '09:30', 90), 'reserva', 'Club de Tenis Perla del Mediterráneo · Pista 2', v_res, now() + interval '-24 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_marta, 17, 'Tabla 2', v_hoy + -18, '11:00', 60, public.precio_turno(15, v_hoy + -18, '11:00', 60),
+    values (v_marta, 17, 'Tabla 2', v_hoy + -18, '11:00', 60, public.precio_turno(45, v_hoy + -18, '11:00', 60),
         false, false, 4, '', now() + interval '-21 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_marta, -public.precio_turno(15, v_hoy + -18, '11:00', 60), 'reserva', 'Paddle surf con Ceuta Kayak · Tabla 2', v_res, now() + interval '-21 days');
+    values (v_marta, -public.precio_turno(45, v_hoy + -18, '11:00', 60), 'reserva', 'Paddle surf con Ceuta Kayak · Tabla 2', v_res, now() + interval '-21 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
     values (v_hamza, 16, 'Kayak 1', v_hoy + -15, '12:00', 120, public.precio_turno(12, v_hoy + -15, '12:00', 120),
         false, false, 4, '', now() + interval '-18 days')
@@ -266,76 +266,76 @@ begin
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
     values (v_hamza, -public.precio_turno(12, v_hoy + -15, '12:00', 120), 'reserva', 'Kayak con Ceuta Kayak · Kayak 1', v_res, now() + interval '-18 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_sara, 5, 'Pista de demostración', v_hoy + -12, '17:30', 60, public.precio_turno(12, v_hoy + -12, '17:30', 60),
+    values (v_sara, 5, 'Pista de demostración', v_hoy + -12, '17:30', 60, public.precio_turno(40, v_hoy + -12, '17:30', 60),
         false, false, 4, '', now() + interval '-15 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_sara, -public.precio_turno(12, v_hoy + -12, '17:30', 60), 'reserva', 'Pádel Loma Colmenar · Pista de demostración', v_res, now() + interval '-15 days');
+    values (v_sara, -public.precio_turno(40, v_hoy + -12, '17:30', 60), 'reserva', 'Pádel Loma Colmenar · Pista de demostración', v_res, now() + interval '-15 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ivan, 8, 'Pista 1', v_hoy + -9, '19:00', 60, public.precio_turno(15, v_hoy + -9, '19:00', 60),
+    values (v_ivan, 8, 'Pista 1', v_hoy + -9, '19:00', 60, public.precio_turno(40, v_hoy + -9, '19:00', 60),
         false, false, 4, '', now() + interval '-12 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ivan, -public.precio_turno(15, v_hoy + -9, '19:00', 60), 'reserva', 'Club de Tenis Ceuta · Pista 1', v_res, now() + interval '-12 days');
+    values (v_ivan, -public.precio_turno(40, v_hoy + -9, '19:00', 60), 'reserva', 'Club de Tenis Ceuta · Pista 1', v_res, now() + interval '-12 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_youssef, 1, 'Pista 2', v_hoy + -6, '20:00', 90, public.precio_turno(20, v_hoy + -6, '20:00', 90),
+    values (v_youssef, 1, 'Pista 2', v_hoy + -6, '20:00', 90, public.precio_turno(40, v_hoy + -6, '20:00', 90),
         false, false, 4, '', now() + interval '-9 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_youssef, -public.precio_turno(20, v_hoy + -6, '20:00', 90), 'reserva', 'Pádel La Marina · Pista 2', v_res, now() + interval '-9 days');
+    values (v_youssef, -public.precio_turno(40, v_hoy + -6, '20:00', 90), 'reserva', 'Pádel La Marina · Pista 2', v_res, now() + interval '-9 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_nora, 18, 'Piragua 1', v_hoy + -4, '10:00', 60, public.precio_turno(14, v_hoy + -4, '10:00', 60),
+    values (v_nora, 18, 'Piragua 1', v_hoy + -4, '10:00', 60, public.precio_turno(15, v_hoy + -4, '10:00', 60),
         false, false, 4, '', now() + interval '-7 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_nora, -public.precio_turno(14, v_hoy + -4, '10:00', 60), 'reserva', 'Piragüismo con Ceuta Kayak · Piragua 1', v_res, now() + interval '-7 days');
+    values (v_nora, -public.precio_turno(15, v_hoy + -4, '10:00', 60), 'reserva', 'Piragüismo con Ceuta Kayak · Piragua 1', v_res, now() + interval '-7 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_luis, 3, 'Pista 1', v_hoy + -2, '18:00', 60, public.precio_turno(15, v_hoy + -2, '18:00', 60),
+    values (v_luis, 3, 'Pista 1', v_hoy + -2, '18:00', 60, public.precio_turno(40, v_hoy + -2, '18:00', 60),
         false, false, 4, '', now() + interval '-5 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_luis, -public.precio_turno(15, v_hoy + -2, '18:00', 60), 'reserva', 'Tenis La Marina · Pista 1', v_res, now() + interval '-5 days');
+    values (v_luis, -public.precio_turno(40, v_hoy + -2, '18:00', 60), 'reserva', 'Tenis La Marina · Pista 1', v_res, now() + interval '-5 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ana, 1, 'Pista 3', v_hoy + -1, '19:30', 60, public.precio_turno(20, v_hoy + -1, '19:30', 60),
+    values (v_ana, 1, 'Pista 3', v_hoy + -1, '19:30', 60, public.precio_turno(40, v_hoy + -1, '19:30', 60),
         false, false, 4, '', now() + interval '-4 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ana, -public.precio_turno(20, v_hoy + -1, '19:30', 60), 'reserva', 'Pádel La Marina · Pista 3', v_res, now() + interval '-4 days');
+    values (v_ana, -public.precio_turno(40, v_hoy + -1, '19:30', 60), 'reserva', 'Pádel La Marina · Pista 3', v_res, now() + interval '-4 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ana, 1, 'Pista 2', v_hoy + 1, '19:00', 90, public.precio_turno(20, v_hoy + 1, '19:00', 90),
+    values (v_ana, 1, 'Pista 2', v_hoy + 1, '19:00', 90, public.precio_turno(40, v_hoy + 1, '19:00', 90),
         true, true, 4, 'Partido de nivel medio. ¡Nos faltan dos!', now() + interval '-2 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ana, -public.precio_turno(20, v_hoy + 1, '19:00', 90), 'reserva', 'Pádel La Marina · Pista 2', v_res, now() + interval '-2 days');
+    values (v_ana, -public.precio_turno(40, v_hoy + 1, '19:00', 90), 'reserva', 'Pádel La Marina · Pista 2', v_res, now() + interval '-2 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_karim, 'aceptado', '¡Me apunto!');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_sara, 'pendiente', '¿Puedo ir aunque esté empezando?');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_paula, 7, 'Pista 1', v_hoy + 2, '10:00', 120, public.precio_turno(15, v_hoy + 2, '10:00', 120),
+    values (v_paula, 7, 'Pista 1', v_hoy + 2, '10:00', 120, public.precio_turno(40, v_hoy + 2, '10:00', 120),
         true, true, 4, 'Dobles de los sábados. Buen ambiente.', now() + interval '-1 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_paula, -public.precio_turno(15, v_hoy + 2, '10:00', 120), 'reserva', 'Club de Tenis Perla del Mediterráneo · Pista 1', v_res, now() + interval '-1 days');
+    values (v_paula, -public.precio_turno(40, v_hoy + 2, '10:00', 120), 'reserva', 'Club de Tenis Perla del Mediterráneo · Pista 1', v_res, now() + interval '-1 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_ivan, 'aceptado', 'Cuenta conmigo');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_lucia, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_karim, 4, 'Doble 2', v_hoy + 3, '18:30', 60, public.precio_turno(15, v_hoy + 3, '18:30', 60),
+    values (v_karim, 4, 'Doble 2', v_hoy + 3, '18:30', 60, public.precio_turno(40, v_hoy + 3, '18:30', 60),
         true, true, 4, 'Pádel nivel 4, partido rápido después del trabajo.', now() + interval '0 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_karim, -public.precio_turno(15, v_hoy + 3, '18:30', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 2', v_res, now() + interval '0 days');
+    values (v_karim, -public.precio_turno(40, v_hoy + 3, '18:30', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 2', v_res, now() + interval '0 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_youssef, 'pendiente', 'Nivel 3,5, ¿vale?');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_lucia, 6, 'Pista 2', v_hoy + 4, '17:00', 90, public.precio_turno(15, v_hoy + 4, '17:00', 90),
+    values (v_lucia, 6, 'Pista 2', v_hoy + 4, '17:00', 90, public.precio_turno(40, v_hoy + 4, '17:00', 90),
         true, true, 4, 'Dobles mixtos, falta una pareja.', now() + interval '1 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_lucia, -public.precio_turno(15, v_hoy + 4, '17:00', 90), 'reserva', 'Club de Tenis y Pádel Loma Margarita · Pista 2', v_res, now() + interval '1 days');
+    values (v_lucia, -public.precio_turno(40, v_hoy + 4, '17:00', 90), 'reserva', 'Club de Tenis y Pádel Loma Margarita · Pista 2', v_res, now() + interval '1 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_youssef, 5, 'Pista de demostración', v_hoy + 5, '16:00', 60, public.precio_turno(12, v_hoy + 5, '16:00', 60),
+    values (v_youssef, 5, 'Pista de demostración', v_hoy + 5, '16:00', 60, public.precio_turno(40, v_hoy + 5, '16:00', 60),
         false, false, 4, '', now() + interval '2 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_youssef, -public.precio_turno(12, v_hoy + 5, '16:00', 60), 'reserva', 'Pádel Loma Colmenar · Pista de demostración', v_res, now() + interval '2 days');
+    values (v_youssef, -public.precio_turno(40, v_hoy + 5, '16:00', 60), 'reserva', 'Pádel Loma Colmenar · Pista de demostración', v_res, now() + interval '2 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
     values (v_hamza, 16, 'Kayak 2', v_hoy + 2, '11:00', 120, public.precio_turno(12, v_hoy + 2, '11:00', 120),
         true, true, 3, 'Salida en kayak por la Ribera si no sopla levante.', now() + interval '-1 days')
@@ -343,363 +343,363 @@ begin
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
     values (v_hamza, -public.precio_turno(12, v_hoy + 2, '11:00', 120), 'reserva', 'Kayak con Ceuta Kayak · Kayak 2', v_res, now() + interval '-1 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_luis, 3, 'Pista 2', v_hoy + 6, '20:00', 60, public.precio_turno(15, v_hoy + 6, '20:00', 60),
+    values (v_luis, 3, 'Pista 2', v_hoy + 6, '20:00', 60, public.precio_turno(40, v_hoy + 6, '20:00', 60),
         false, false, 4, '', now() + interval '3 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_luis, -public.precio_turno(15, v_hoy + 6, '20:00', 60), 'reserva', 'Tenis La Marina · Pista 2', v_res, now() + interval '3 days');
+    values (v_luis, -public.precio_turno(40, v_hoy + 6, '20:00', 60), 'reserva', 'Tenis La Marina · Pista 2', v_res, now() + interval '3 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_marta, 6, 'Pista 5', v_hoy + 3, '09:00', 60, public.precio_turno(15, v_hoy + 3, '09:00', 60),
+    values (v_marta, 6, 'Pista 5', v_hoy + 3, '09:00', 60, public.precio_turno(40, v_hoy + 3, '09:00', 60),
         false, false, 4, '', now() + interval '0 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_marta, -public.precio_turno(15, v_hoy + 3, '09:00', 60), 'reserva', 'Club de Tenis y Pádel Loma Margarita · Pista 5', v_res, now() + interval '0 days');
+    values (v_marta, -public.precio_turno(40, v_hoy + 3, '09:00', 60), 'reserva', 'Club de Tenis y Pádel Loma Margarita · Pista 5', v_res, now() + interval '0 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_sara, 1, 'Pista 3', v_hoy + 7, '18:00', 90, public.precio_turno(20, v_hoy + 7, '18:00', 90),
+    values (v_sara, 1, 'Pista 3', v_hoy + 7, '18:00', 90, public.precio_turno(40, v_hoy + 7, '18:00', 90),
         true, true, 4, 'Partido para principiantes, sin presión.', now() + interval '4 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_sara, -public.precio_turno(20, v_hoy + 7, '18:00', 90), 'reserva', 'Pádel La Marina · Pista 3', v_res, now() + interval '4 days');
+    values (v_sara, -public.precio_turno(40, v_hoy + 7, '18:00', 90), 'reserva', 'Pádel La Marina · Pista 3', v_res, now() + interval '4 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_nora, 8, 'Pista 3', v_hoy + 8, '19:30', 60, public.precio_turno(15, v_hoy + 8, '19:30', 60),
+    values (v_nora, 8, 'Pista 3', v_hoy + 8, '19:30', 60, public.precio_turno(40, v_hoy + 8, '19:30', 60),
         false, false, 4, '', now() + interval '5 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_nora, -public.precio_turno(15, v_hoy + 8, '19:30', 60), 'reserva', 'Club de Tenis Ceuta · Pista 3', v_res, now() + interval '5 days');
+    values (v_nora, -public.precio_turno(40, v_hoy + 8, '19:30', 60), 'reserva', 'Club de Tenis Ceuta · Pista 3', v_res, now() + interval '5 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_luis, 10, 'Tuhami Al Lal', v_hoy + 4, '20:00', 90, public.precio_turno(25, v_hoy + 4, '20:00', 90),
+    values (v_luis, 10, 'Tuhami Al Lal', v_hoy + 4, '20:00', 90, public.precio_turno(80, v_hoy + 4, '20:00', 90),
         true, true, 14, 'Fútbol 7 en el Príncipe. Nos faltan cuatro.', now() + interval '1 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_luis, -public.precio_turno(25, v_hoy + 4, '20:00', 90), 'reserva', 'Campos de Fútbol del Príncipe · Tuhami Al Lal', v_res, now() + interval '1 days');
+    values (v_luis, -public.precio_turno(80, v_hoy + 4, '20:00', 90), 'reserva', 'Campos de Fútbol del Príncipe · Tuhami Al Lal', v_res, now() + interval '1 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_youssef, 'aceptado', 'Juego de lateral');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_hamza, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_karim, 4, 'Doble 1', v_hoy + -44, '18:00', 60, public.precio_turno(15, v_hoy + -44, '18:00', 60),
+    values (v_karim, 4, 'Doble 1', v_hoy + -44, '18:00', 60, public.precio_turno(40, v_hoy + -44, '18:00', 60),
         true, true, 4, '', now() + interval '-47 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_karim, -public.precio_turno(15, v_hoy + -44, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 1', v_res, now() + interval '-47 days');
+    values (v_karim, -public.precio_turno(40, v_hoy + -44, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 1', v_res, now() + interval '-47 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_youssef, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_karim, 4, 'Doble 2', v_hoy + -47, '18:00', 60, public.precio_turno(15, v_hoy + -47, '18:00', 60),
+    values (v_karim, 4, 'Doble 2', v_hoy + -47, '18:00', 60, public.precio_turno(40, v_hoy + -47, '18:00', 60),
         false, false, 4, '', now() + interval '-50 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_karim, -public.precio_turno(15, v_hoy + -47, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 2', v_res, now() + interval '-50 days');
+    values (v_karim, -public.precio_turno(40, v_hoy + -47, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 2', v_res, now() + interval '-50 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_karim, 4, 'Individual', v_hoy + -50, '18:00', 60, public.precio_turno(15, v_hoy + -50, '18:00', 60),
+    values (v_karim, 4, 'Individual', v_hoy + -50, '18:00', 60, public.precio_turno(40, v_hoy + -50, '18:00', 60),
         true, true, 4, '', now() + interval '-53 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_karim, -public.precio_turno(15, v_hoy + -50, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Individual', v_res, now() + interval '-53 days');
+    values (v_karim, -public.precio_turno(40, v_hoy + -50, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Individual', v_res, now() + interval '-53 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_sara, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_karim, 4, 'Doble 1', v_hoy + -53, '18:00', 60, public.precio_turno(15, v_hoy + -53, '18:00', 60),
+    values (v_karim, 4, 'Doble 1', v_hoy + -53, '18:00', 60, public.precio_turno(40, v_hoy + -53, '18:00', 60),
         false, false, 4, '', now() + interval '-56 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_karim, -public.precio_turno(15, v_hoy + -53, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 1', v_res, now() + interval '-56 days');
+    values (v_karim, -public.precio_turno(40, v_hoy + -53, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 1', v_res, now() + interval '-56 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_karim, 4, 'Doble 2', v_hoy + -56, '18:00', 60, public.precio_turno(15, v_hoy + -56, '18:00', 60),
+    values (v_karim, 4, 'Doble 2', v_hoy + -56, '18:00', 60, public.precio_turno(40, v_hoy + -56, '18:00', 60),
         true, true, 4, '', now() + interval '-59 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_karim, -public.precio_turno(15, v_hoy + -56, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 2', v_res, now() + interval '-59 days');
+    values (v_karim, -public.precio_turno(40, v_hoy + -56, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 2', v_res, now() + interval '-59 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_ana, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_karim, 4, 'Individual', v_hoy + -59, '18:00', 60, public.precio_turno(15, v_hoy + -59, '18:00', 60),
+    values (v_karim, 4, 'Individual', v_hoy + -59, '18:00', 60, public.precio_turno(40, v_hoy + -59, '18:00', 60),
         false, false, 4, '', now() + interval '-62 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_karim, -public.precio_turno(15, v_hoy + -59, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Individual', v_res, now() + interval '-62 days');
+    values (v_karim, -public.precio_turno(40, v_hoy + -59, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Individual', v_res, now() + interval '-62 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_karim, 4, 'Doble 1', v_hoy + -62, '18:00', 60, public.precio_turno(15, v_hoy + -62, '18:00', 60),
+    values (v_karim, 4, 'Doble 1', v_hoy + -62, '18:00', 60, public.precio_turno(40, v_hoy + -62, '18:00', 60),
         true, true, 4, '', now() + interval '-65 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_karim, -public.precio_turno(15, v_hoy + -62, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 1', v_res, now() + interval '-65 days');
+    values (v_karim, -public.precio_turno(40, v_hoy + -62, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 1', v_res, now() + interval '-65 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_youssef, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_karim, 4, 'Doble 2', v_hoy + -65, '18:00', 60, public.precio_turno(15, v_hoy + -65, '18:00', 60),
+    values (v_karim, 4, 'Doble 2', v_hoy + -65, '18:00', 60, public.precio_turno(40, v_hoy + -65, '18:00', 60),
         false, false, 4, '', now() + interval '-68 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_karim, -public.precio_turno(15, v_hoy + -65, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 2', v_res, now() + interval '-68 days');
+    values (v_karim, -public.precio_turno(40, v_hoy + -65, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 2', v_res, now() + interval '-68 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_karim, 4, 'Individual', v_hoy + -68, '18:00', 60, public.precio_turno(15, v_hoy + -68, '18:00', 60),
+    values (v_karim, 4, 'Individual', v_hoy + -68, '18:00', 60, public.precio_turno(40, v_hoy + -68, '18:00', 60),
         true, true, 4, '', now() + interval '-71 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_karim, -public.precio_turno(15, v_hoy + -68, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Individual', v_res, now() + interval '-71 days');
+    values (v_karim, -public.precio_turno(40, v_hoy + -68, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Individual', v_res, now() + interval '-71 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_sara, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_karim, 4, 'Doble 1', v_hoy + -71, '18:00', 60, public.precio_turno(15, v_hoy + -71, '18:00', 60),
+    values (v_karim, 4, 'Doble 1', v_hoy + -71, '18:00', 60, public.precio_turno(40, v_hoy + -71, '18:00', 60),
         false, false, 4, '', now() + interval '-74 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_karim, -public.precio_turno(15, v_hoy + -71, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 1', v_res, now() + interval '-74 days');
+    values (v_karim, -public.precio_turno(40, v_hoy + -71, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 1', v_res, now() + interval '-74 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_karim, 4, 'Doble 2', v_hoy + -74, '18:00', 60, public.precio_turno(15, v_hoy + -74, '18:00', 60),
+    values (v_karim, 4, 'Doble 2', v_hoy + -74, '18:00', 60, public.precio_turno(40, v_hoy + -74, '18:00', 60),
         true, true, 4, '', now() + interval '-77 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_karim, -public.precio_turno(15, v_hoy + -74, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 2', v_res, now() + interval '-77 days');
+    values (v_karim, -public.precio_turno(40, v_hoy + -74, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 2', v_res, now() + interval '-77 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_ana, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_karim, 4, 'Individual', v_hoy + -77, '18:00', 60, public.precio_turno(15, v_hoy + -77, '18:00', 60),
+    values (v_karim, 4, 'Individual', v_hoy + -77, '18:00', 60, public.precio_turno(40, v_hoy + -77, '18:00', 60),
         false, false, 4, '', now() + interval '-80 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_karim, -public.precio_turno(15, v_hoy + -77, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Individual', v_res, now() + interval '-80 days');
+    values (v_karim, -public.precio_turno(40, v_hoy + -77, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Individual', v_res, now() + interval '-80 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_karim, 4, 'Doble 1', v_hoy + -80, '18:00', 60, public.precio_turno(15, v_hoy + -80, '18:00', 60),
+    values (v_karim, 4, 'Doble 1', v_hoy + -80, '18:00', 60, public.precio_turno(40, v_hoy + -80, '18:00', 60),
         true, true, 4, '', now() + interval '-83 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_karim, -public.precio_turno(15, v_hoy + -80, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 1', v_res, now() + interval '-83 days');
+    values (v_karim, -public.precio_turno(40, v_hoy + -80, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 1', v_res, now() + interval '-83 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_youssef, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_karim, 4, 'Doble 2', v_hoy + -83, '18:00', 60, public.precio_turno(15, v_hoy + -83, '18:00', 60),
+    values (v_karim, 4, 'Doble 2', v_hoy + -83, '18:00', 60, public.precio_turno(40, v_hoy + -83, '18:00', 60),
         false, false, 4, '', now() + interval '-86 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_karim, -public.precio_turno(15, v_hoy + -83, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 2', v_res, now() + interval '-86 days');
+    values (v_karim, -public.precio_turno(40, v_hoy + -83, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 2', v_res, now() + interval '-86 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_karim, 4, 'Individual', v_hoy + -86, '18:00', 60, public.precio_turno(15, v_hoy + -86, '18:00', 60),
+    values (v_karim, 4, 'Individual', v_hoy + -86, '18:00', 60, public.precio_turno(40, v_hoy + -86, '18:00', 60),
         true, true, 4, '', now() + interval '-89 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_karim, -public.precio_turno(15, v_hoy + -86, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Individual', v_res, now() + interval '-89 days');
+    values (v_karim, -public.precio_turno(40, v_hoy + -86, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Individual', v_res, now() + interval '-89 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_sara, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_karim, 4, 'Doble 1', v_hoy + -89, '18:00', 60, public.precio_turno(15, v_hoy + -89, '18:00', 60),
+    values (v_karim, 4, 'Doble 1', v_hoy + -89, '18:00', 60, public.precio_turno(40, v_hoy + -89, '18:00', 60),
         false, false, 4, '', now() + interval '-92 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_karim, -public.precio_turno(15, v_hoy + -89, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 1', v_res, now() + interval '-92 days');
+    values (v_karim, -public.precio_turno(40, v_hoy + -89, '18:00', 60), 'reserva', 'Pádel Jardines de la Hípica · Doble 1', v_res, now() + interval '-92 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ana, 1, 'Pista 1', v_hoy + -44, '19:00', 60, public.precio_turno(20, v_hoy + -44, '19:00', 60),
+    values (v_ana, 1, 'Pista 1', v_hoy + -44, '19:00', 60, public.precio_turno(40, v_hoy + -44, '19:00', 60),
         true, true, 4, '', now() + interval '-47 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ana, -public.precio_turno(20, v_hoy + -44, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 1', v_res, now() + interval '-47 days');
+    values (v_ana, -public.precio_turno(40, v_hoy + -44, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 1', v_res, now() + interval '-47 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_karim, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ana, 1, 'Pista 2', v_hoy + -47, '19:00', 60, public.precio_turno(20, v_hoy + -47, '19:00', 60),
+    values (v_ana, 1, 'Pista 2', v_hoy + -47, '19:00', 60, public.precio_turno(40, v_hoy + -47, '19:00', 60),
         false, false, 4, '', now() + interval '-50 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ana, -public.precio_turno(20, v_hoy + -47, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 2', v_res, now() + interval '-50 days');
+    values (v_ana, -public.precio_turno(40, v_hoy + -47, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 2', v_res, now() + interval '-50 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ana, 1, 'Pista 3', v_hoy + -50, '19:00', 60, public.precio_turno(20, v_hoy + -50, '19:00', 60),
+    values (v_ana, 1, 'Pista 3', v_hoy + -50, '19:00', 60, public.precio_turno(40, v_hoy + -50, '19:00', 60),
         true, true, 4, '', now() + interval '-53 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ana, -public.precio_turno(20, v_hoy + -50, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 3', v_res, now() + interval '-53 days');
+    values (v_ana, -public.precio_turno(40, v_hoy + -50, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 3', v_res, now() + interval '-53 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_sara, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ana, 1, 'Pista 1', v_hoy + -53, '19:00', 60, public.precio_turno(20, v_hoy + -53, '19:00', 60),
+    values (v_ana, 1, 'Pista 1', v_hoy + -53, '19:00', 60, public.precio_turno(40, v_hoy + -53, '19:00', 60),
         false, false, 4, '', now() + interval '-56 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ana, -public.precio_turno(20, v_hoy + -53, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 1', v_res, now() + interval '-56 days');
+    values (v_ana, -public.precio_turno(40, v_hoy + -53, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 1', v_res, now() + interval '-56 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ana, 1, 'Pista 2', v_hoy + -56, '19:00', 60, public.precio_turno(20, v_hoy + -56, '19:00', 60),
+    values (v_ana, 1, 'Pista 2', v_hoy + -56, '19:00', 60, public.precio_turno(40, v_hoy + -56, '19:00', 60),
         true, true, 4, '', now() + interval '-59 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ana, -public.precio_turno(20, v_hoy + -56, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 2', v_res, now() + interval '-59 days');
+    values (v_ana, -public.precio_turno(40, v_hoy + -56, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 2', v_res, now() + interval '-59 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_karim, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ana, 1, 'Pista 3', v_hoy + -59, '19:00', 60, public.precio_turno(20, v_hoy + -59, '19:00', 60),
+    values (v_ana, 1, 'Pista 3', v_hoy + -59, '19:00', 60, public.precio_turno(40, v_hoy + -59, '19:00', 60),
         false, false, 4, '', now() + interval '-62 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ana, -public.precio_turno(20, v_hoy + -59, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 3', v_res, now() + interval '-62 days');
+    values (v_ana, -public.precio_turno(40, v_hoy + -59, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 3', v_res, now() + interval '-62 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ana, 1, 'Pista 1', v_hoy + -62, '19:00', 60, public.precio_turno(20, v_hoy + -62, '19:00', 60),
+    values (v_ana, 1, 'Pista 1', v_hoy + -62, '19:00', 60, public.precio_turno(40, v_hoy + -62, '19:00', 60),
         true, true, 4, '', now() + interval '-65 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ana, -public.precio_turno(20, v_hoy + -62, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 1', v_res, now() + interval '-65 days');
+    values (v_ana, -public.precio_turno(40, v_hoy + -62, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 1', v_res, now() + interval '-65 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_sara, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ana, 1, 'Pista 2', v_hoy + -65, '19:00', 60, public.precio_turno(20, v_hoy + -65, '19:00', 60),
+    values (v_ana, 1, 'Pista 2', v_hoy + -65, '19:00', 60, public.precio_turno(40, v_hoy + -65, '19:00', 60),
         false, false, 4, '', now() + interval '-68 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ana, -public.precio_turno(20, v_hoy + -65, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 2', v_res, now() + interval '-68 days');
+    values (v_ana, -public.precio_turno(40, v_hoy + -65, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 2', v_res, now() + interval '-68 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ana, 1, 'Pista 3', v_hoy + -68, '19:00', 60, public.precio_turno(20, v_hoy + -68, '19:00', 60),
+    values (v_ana, 1, 'Pista 3', v_hoy + -68, '19:00', 60, public.precio_turno(40, v_hoy + -68, '19:00', 60),
         true, true, 4, '', now() + interval '-71 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ana, -public.precio_turno(20, v_hoy + -68, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 3', v_res, now() + interval '-71 days');
+    values (v_ana, -public.precio_turno(40, v_hoy + -68, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 3', v_res, now() + interval '-71 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_karim, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ana, 1, 'Pista 1', v_hoy + -71, '19:00', 60, public.precio_turno(20, v_hoy + -71, '19:00', 60),
+    values (v_ana, 1, 'Pista 1', v_hoy + -71, '19:00', 60, public.precio_turno(40, v_hoy + -71, '19:00', 60),
         false, false, 4, '', now() + interval '-74 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ana, -public.precio_turno(20, v_hoy + -71, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 1', v_res, now() + interval '-74 days');
+    values (v_ana, -public.precio_turno(40, v_hoy + -71, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 1', v_res, now() + interval '-74 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ana, 1, 'Pista 2', v_hoy + -74, '19:00', 60, public.precio_turno(20, v_hoy + -74, '19:00', 60),
+    values (v_ana, 1, 'Pista 2', v_hoy + -74, '19:00', 60, public.precio_turno(40, v_hoy + -74, '19:00', 60),
         true, true, 4, '', now() + interval '-77 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ana, -public.precio_turno(20, v_hoy + -74, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 2', v_res, now() + interval '-77 days');
+    values (v_ana, -public.precio_turno(40, v_hoy + -74, '19:00', 60), 'reserva', 'Pádel La Marina · Pista 2', v_res, now() + interval '-77 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_sara, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_paula, 7, 'Pista 1', v_hoy + -44, '10:00', 60, public.precio_turno(15, v_hoy + -44, '10:00', 60),
+    values (v_paula, 7, 'Pista 1', v_hoy + -44, '10:00', 60, public.precio_turno(40, v_hoy + -44, '10:00', 60),
         true, true, 4, '', now() + interval '-47 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_paula, -public.precio_turno(15, v_hoy + -44, '10:00', 60), 'reserva', 'Club de Tenis Perla del Mediterráneo · Pista 1', v_res, now() + interval '-47 days');
+    values (v_paula, -public.precio_turno(40, v_hoy + -44, '10:00', 60), 'reserva', 'Club de Tenis Perla del Mediterráneo · Pista 1', v_res, now() + interval '-47 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_ivan, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_paula, 7, 'Pista 2', v_hoy + -47, '10:00', 60, public.precio_turno(15, v_hoy + -47, '10:00', 60),
+    values (v_paula, 7, 'Pista 2', v_hoy + -47, '10:00', 60, public.precio_turno(40, v_hoy + -47, '10:00', 60),
         false, false, 4, '', now() + interval '-50 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_paula, -public.precio_turno(15, v_hoy + -47, '10:00', 60), 'reserva', 'Club de Tenis Perla del Mediterráneo · Pista 2', v_res, now() + interval '-50 days');
+    values (v_paula, -public.precio_turno(40, v_hoy + -47, '10:00', 60), 'reserva', 'Club de Tenis Perla del Mediterráneo · Pista 2', v_res, now() + interval '-50 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_paula, 7, 'Pista 3', v_hoy + -50, '10:00', 60, public.precio_turno(15, v_hoy + -50, '10:00', 60),
+    values (v_paula, 7, 'Pista 3', v_hoy + -50, '10:00', 60, public.precio_turno(40, v_hoy + -50, '10:00', 60),
         true, true, 4, '', now() + interval '-53 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_paula, -public.precio_turno(15, v_hoy + -50, '10:00', 60), 'reserva', 'Club de Tenis Perla del Mediterráneo · Pista 3', v_res, now() + interval '-53 days');
+    values (v_paula, -public.precio_turno(40, v_hoy + -50, '10:00', 60), 'reserva', 'Club de Tenis Perla del Mediterráneo · Pista 3', v_res, now() + interval '-53 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_lucia, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_paula, 7, 'Pista 1', v_hoy + -53, '10:00', 60, public.precio_turno(15, v_hoy + -53, '10:00', 60),
+    values (v_paula, 7, 'Pista 1', v_hoy + -53, '10:00', 60, public.precio_turno(40, v_hoy + -53, '10:00', 60),
         false, false, 4, '', now() + interval '-56 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_paula, -public.precio_turno(15, v_hoy + -53, '10:00', 60), 'reserva', 'Club de Tenis Perla del Mediterráneo · Pista 1', v_res, now() + interval '-56 days');
+    values (v_paula, -public.precio_turno(40, v_hoy + -53, '10:00', 60), 'reserva', 'Club de Tenis Perla del Mediterráneo · Pista 1', v_res, now() + interval '-56 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_paula, 7, 'Pista 2', v_hoy + -56, '10:00', 60, public.precio_turno(15, v_hoy + -56, '10:00', 60),
+    values (v_paula, 7, 'Pista 2', v_hoy + -56, '10:00', 60, public.precio_turno(40, v_hoy + -56, '10:00', 60),
         true, true, 4, '', now() + interval '-59 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_paula, -public.precio_turno(15, v_hoy + -56, '10:00', 60), 'reserva', 'Club de Tenis Perla del Mediterráneo · Pista 2', v_res, now() + interval '-59 days');
+    values (v_paula, -public.precio_turno(40, v_hoy + -56, '10:00', 60), 'reserva', 'Club de Tenis Perla del Mediterráneo · Pista 2', v_res, now() + interval '-59 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_ivan, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_paula, 7, 'Pista 3', v_hoy + -59, '10:00', 60, public.precio_turno(15, v_hoy + -59, '10:00', 60),
+    values (v_paula, 7, 'Pista 3', v_hoy + -59, '10:00', 60, public.precio_turno(40, v_hoy + -59, '10:00', 60),
         false, false, 4, '', now() + interval '-62 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_paula, -public.precio_turno(15, v_hoy + -59, '10:00', 60), 'reserva', 'Club de Tenis Perla del Mediterráneo · Pista 3', v_res, now() + interval '-62 days');
+    values (v_paula, -public.precio_turno(40, v_hoy + -59, '10:00', 60), 'reserva', 'Club de Tenis Perla del Mediterráneo · Pista 3', v_res, now() + interval '-62 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_paula, 7, 'Pista 1', v_hoy + -62, '10:00', 60, public.precio_turno(15, v_hoy + -62, '10:00', 60),
+    values (v_paula, 7, 'Pista 1', v_hoy + -62, '10:00', 60, public.precio_turno(40, v_hoy + -62, '10:00', 60),
         true, true, 4, '', now() + interval '-65 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_paula, -public.precio_turno(15, v_hoy + -62, '10:00', 60), 'reserva', 'Club de Tenis Perla del Mediterráneo · Pista 1', v_res, now() + interval '-65 days');
+    values (v_paula, -public.precio_turno(40, v_hoy + -62, '10:00', 60), 'reserva', 'Club de Tenis Perla del Mediterráneo · Pista 1', v_res, now() + interval '-65 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_lucia, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_paula, 7, 'Pista 2', v_hoy + -65, '10:00', 60, public.precio_turno(15, v_hoy + -65, '10:00', 60),
+    values (v_paula, 7, 'Pista 2', v_hoy + -65, '10:00', 60, public.precio_turno(40, v_hoy + -65, '10:00', 60),
         false, false, 4, '', now() + interval '-68 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_paula, -public.precio_turno(15, v_hoy + -65, '10:00', 60), 'reserva', 'Club de Tenis Perla del Mediterráneo · Pista 2', v_res, now() + interval '-68 days');
+    values (v_paula, -public.precio_turno(40, v_hoy + -65, '10:00', 60), 'reserva', 'Club de Tenis Perla del Mediterráneo · Pista 2', v_res, now() + interval '-68 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ivan, 8, 'Pista 1', v_hoy + -44, '20:00', 60, public.precio_turno(15, v_hoy + -44, '20:00', 60),
+    values (v_ivan, 8, 'Pista 1', v_hoy + -44, '20:00', 60, public.precio_turno(40, v_hoy + -44, '20:00', 60),
         true, true, 4, '', now() + interval '-47 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ivan, -public.precio_turno(15, v_hoy + -44, '20:00', 60), 'reserva', 'Club de Tenis Ceuta · Pista 1', v_res, now() + interval '-47 days');
+    values (v_ivan, -public.precio_turno(40, v_hoy + -44, '20:00', 60), 'reserva', 'Club de Tenis Ceuta · Pista 1', v_res, now() + interval '-47 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_paula, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ivan, 8, 'Pista 2', v_hoy + -47, '20:00', 60, public.precio_turno(15, v_hoy + -47, '20:00', 60),
+    values (v_ivan, 8, 'Pista 2', v_hoy + -47, '20:00', 60, public.precio_turno(40, v_hoy + -47, '20:00', 60),
         false, false, 4, '', now() + interval '-50 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ivan, -public.precio_turno(15, v_hoy + -47, '20:00', 60), 'reserva', 'Club de Tenis Ceuta · Pista 2', v_res, now() + interval '-50 days');
+    values (v_ivan, -public.precio_turno(40, v_hoy + -47, '20:00', 60), 'reserva', 'Club de Tenis Ceuta · Pista 2', v_res, now() + interval '-50 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ivan, 8, 'Pista 3', v_hoy + -50, '20:00', 60, public.precio_turno(15, v_hoy + -50, '20:00', 60),
+    values (v_ivan, 8, 'Pista 3', v_hoy + -50, '20:00', 60, public.precio_turno(40, v_hoy + -50, '20:00', 60),
         true, true, 4, '', now() + interval '-53 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ivan, -public.precio_turno(15, v_hoy + -50, '20:00', 60), 'reserva', 'Club de Tenis Ceuta · Pista 3', v_res, now() + interval '-53 days');
+    values (v_ivan, -public.precio_turno(40, v_hoy + -50, '20:00', 60), 'reserva', 'Club de Tenis Ceuta · Pista 3', v_res, now() + interval '-53 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_paula, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ivan, 8, 'Pista 1', v_hoy + -53, '20:00', 60, public.precio_turno(15, v_hoy + -53, '20:00', 60),
+    values (v_ivan, 8, 'Pista 1', v_hoy + -53, '20:00', 60, public.precio_turno(40, v_hoy + -53, '20:00', 60),
         false, false, 4, '', now() + interval '-56 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ivan, -public.precio_turno(15, v_hoy + -53, '20:00', 60), 'reserva', 'Club de Tenis Ceuta · Pista 1', v_res, now() + interval '-56 days');
+    values (v_ivan, -public.precio_turno(40, v_hoy + -53, '20:00', 60), 'reserva', 'Club de Tenis Ceuta · Pista 1', v_res, now() + interval '-56 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ivan, 8, 'Pista 2', v_hoy + -56, '20:00', 60, public.precio_turno(15, v_hoy + -56, '20:00', 60),
+    values (v_ivan, 8, 'Pista 2', v_hoy + -56, '20:00', 60, public.precio_turno(40, v_hoy + -56, '20:00', 60),
         true, true, 4, '', now() + interval '-59 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ivan, -public.precio_turno(15, v_hoy + -56, '20:00', 60), 'reserva', 'Club de Tenis Ceuta · Pista 2', v_res, now() + interval '-59 days');
+    values (v_ivan, -public.precio_turno(40, v_hoy + -56, '20:00', 60), 'reserva', 'Club de Tenis Ceuta · Pista 2', v_res, now() + interval '-59 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_paula, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_ivan, 8, 'Pista 3', v_hoy + -59, '20:00', 60, public.precio_turno(15, v_hoy + -59, '20:00', 60),
+    values (v_ivan, 8, 'Pista 3', v_hoy + -59, '20:00', 60, public.precio_turno(40, v_hoy + -59, '20:00', 60),
         false, false, 4, '', now() + interval '-62 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_ivan, -public.precio_turno(15, v_hoy + -59, '20:00', 60), 'reserva', 'Club de Tenis Ceuta · Pista 3', v_res, now() + interval '-62 days');
+    values (v_ivan, -public.precio_turno(40, v_hoy + -59, '20:00', 60), 'reserva', 'Club de Tenis Ceuta · Pista 3', v_res, now() + interval '-62 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_lucia, 6, 'Pista 1', v_hoy + -44, '11:00', 60, public.precio_turno(15, v_hoy + -44, '11:00', 60),
+    values (v_lucia, 6, 'Pista 1', v_hoy + -44, '11:00', 60, public.precio_turno(40, v_hoy + -44, '11:00', 60),
         true, true, 4, '', now() + interval '-47 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_lucia, -public.precio_turno(15, v_hoy + -44, '11:00', 60), 'reserva', 'Club de Tenis y Pádel Loma Margarita · Pista 1', v_res, now() + interval '-47 days');
+    values (v_lucia, -public.precio_turno(40, v_hoy + -44, '11:00', 60), 'reserva', 'Club de Tenis y Pádel Loma Margarita · Pista 1', v_res, now() + interval '-47 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_ivan, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_lucia, 6, 'Pista 2', v_hoy + -47, '11:00', 60, public.precio_turno(15, v_hoy + -47, '11:00', 60),
+    values (v_lucia, 6, 'Pista 2', v_hoy + -47, '11:00', 60, public.precio_turno(40, v_hoy + -47, '11:00', 60),
         false, false, 4, '', now() + interval '-50 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_lucia, -public.precio_turno(15, v_hoy + -47, '11:00', 60), 'reserva', 'Club de Tenis y Pádel Loma Margarita · Pista 2', v_res, now() + interval '-50 days');
+    values (v_lucia, -public.precio_turno(40, v_hoy + -47, '11:00', 60), 'reserva', 'Club de Tenis y Pádel Loma Margarita · Pista 2', v_res, now() + interval '-50 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_lucia, 6, 'Pista 3', v_hoy + -50, '11:00', 60, public.precio_turno(15, v_hoy + -50, '11:00', 60),
+    values (v_lucia, 6, 'Pista 3', v_hoy + -50, '11:00', 60, public.precio_turno(40, v_hoy + -50, '11:00', 60),
         true, true, 4, '', now() + interval '-53 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_lucia, -public.precio_turno(15, v_hoy + -50, '11:00', 60), 'reserva', 'Club de Tenis y Pádel Loma Margarita · Pista 3', v_res, now() + interval '-53 days');
+    values (v_lucia, -public.precio_turno(40, v_hoy + -50, '11:00', 60), 'reserva', 'Club de Tenis y Pádel Loma Margarita · Pista 3', v_res, now() + interval '-53 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_ivan, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_lucia, 6, 'Pista 4', v_hoy + -53, '11:00', 60, public.precio_turno(15, v_hoy + -53, '11:00', 60),
+    values (v_lucia, 6, 'Pista 4', v_hoy + -53, '11:00', 60, public.precio_turno(40, v_hoy + -53, '11:00', 60),
         false, false, 4, '', now() + interval '-56 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_lucia, -public.precio_turno(15, v_hoy + -53, '11:00', 60), 'reserva', 'Club de Tenis y Pádel Loma Margarita · Pista 4', v_res, now() + interval '-56 days');
+    values (v_lucia, -public.precio_turno(40, v_hoy + -53, '11:00', 60), 'reserva', 'Club de Tenis y Pádel Loma Margarita · Pista 4', v_res, now() + interval '-56 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_lucia, 6, 'Pista 5', v_hoy + -56, '11:00', 60, public.precio_turno(15, v_hoy + -56, '11:00', 60),
+    values (v_lucia, 6, 'Pista 5', v_hoy + -56, '11:00', 60, public.precio_turno(40, v_hoy + -56, '11:00', 60),
         true, true, 4, '', now() + interval '-59 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_lucia, -public.precio_turno(15, v_hoy + -56, '11:00', 60), 'reserva', 'Club de Tenis y Pádel Loma Margarita · Pista 5', v_res, now() + interval '-59 days');
+    values (v_lucia, -public.precio_turno(40, v_hoy + -56, '11:00', 60), 'reserva', 'Club de Tenis y Pádel Loma Margarita · Pista 5', v_res, now() + interval '-59 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_ivan, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_youssef, 1, 'Pista 1', v_hoy + -44, '17:00', 60, public.precio_turno(20, v_hoy + -44, '17:00', 60),
+    values (v_youssef, 1, 'Pista 1', v_hoy + -44, '17:00', 60, public.precio_turno(40, v_hoy + -44, '17:00', 60),
         true, true, 4, '', now() + interval '-47 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_youssef, -public.precio_turno(20, v_hoy + -44, '17:00', 60), 'reserva', 'Pádel La Marina · Pista 1', v_res, now() + interval '-47 days');
+    values (v_youssef, -public.precio_turno(40, v_hoy + -44, '17:00', 60), 'reserva', 'Pádel La Marina · Pista 1', v_res, now() + interval '-47 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_hamza, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_youssef, 1, 'Pista 2', v_hoy + -47, '17:00', 60, public.precio_turno(20, v_hoy + -47, '17:00', 60),
+    values (v_youssef, 1, 'Pista 2', v_hoy + -47, '17:00', 60, public.precio_turno(40, v_hoy + -47, '17:00', 60),
         false, false, 4, '', now() + interval '-50 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_youssef, -public.precio_turno(20, v_hoy + -47, '17:00', 60), 'reserva', 'Pádel La Marina · Pista 2', v_res, now() + interval '-50 days');
+    values (v_youssef, -public.precio_turno(40, v_hoy + -47, '17:00', 60), 'reserva', 'Pádel La Marina · Pista 2', v_res, now() + interval '-50 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_youssef, 1, 'Pista 3', v_hoy + -50, '17:00', 60, public.precio_turno(20, v_hoy + -50, '17:00', 60),
+    values (v_youssef, 1, 'Pista 3', v_hoy + -50, '17:00', 60, public.precio_turno(40, v_hoy + -50, '17:00', 60),
         true, true, 4, '', now() + interval '-53 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_youssef, -public.precio_turno(20, v_hoy + -50, '17:00', 60), 'reserva', 'Pádel La Marina · Pista 3', v_res, now() + interval '-53 days');
+    values (v_youssef, -public.precio_turno(40, v_hoy + -50, '17:00', 60), 'reserva', 'Pádel La Marina · Pista 3', v_res, now() + interval '-53 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_hamza, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_youssef, 1, 'Pista 1', v_hoy + -53, '17:00', 60, public.precio_turno(20, v_hoy + -53, '17:00', 60),
+    values (v_youssef, 1, 'Pista 1', v_hoy + -53, '17:00', 60, public.precio_turno(40, v_hoy + -53, '17:00', 60),
         false, false, 4, '', now() + interval '-56 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_youssef, -public.precio_turno(20, v_hoy + -53, '17:00', 60), 'reserva', 'Pádel La Marina · Pista 1', v_res, now() + interval '-56 days');
+    values (v_youssef, -public.precio_turno(40, v_hoy + -53, '17:00', 60), 'reserva', 'Pádel La Marina · Pista 1', v_res, now() + interval '-56 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
     values (v_hamza, 16, 'Kayak 1', v_hoy + -44, '12:00', 60, public.precio_turno(12, v_hoy + -44, '12:00', 60),
         true, true, 4, '', now() + interval '-47 days')
@@ -721,29 +721,29 @@ begin
     values (v_hamza, -public.precio_turno(12, v_hoy + -50, '12:00', 60), 'reserva', 'Kayak con Ceuta Kayak · Kayak 3', v_res, now() + interval '-53 days');
     insert into public.participantes (reserva_id, usuario_id, estado, mensaje) values (v_res, v_marta, 'aceptado', '');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_sara, 5, 'Pista de demostración', v_hoy + -44, '16:00', 60, public.precio_turno(12, v_hoy + -44, '16:00', 60),
+    values (v_sara, 5, 'Pista de demostración', v_hoy + -44, '16:00', 60, public.precio_turno(40, v_hoy + -44, '16:00', 60),
         false, false, 4, '', now() + interval '-47 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_sara, -public.precio_turno(12, v_hoy + -44, '16:00', 60), 'reserva', 'Pádel Loma Colmenar · Pista de demostración', v_res, now() + interval '-47 days');
+    values (v_sara, -public.precio_turno(40, v_hoy + -44, '16:00', 60), 'reserva', 'Pádel Loma Colmenar · Pista de demostración', v_res, now() + interval '-47 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_sara, 5, 'Pista de demostración', v_hoy + -47, '16:00', 60, public.precio_turno(12, v_hoy + -47, '16:00', 60),
+    values (v_sara, 5, 'Pista de demostración', v_hoy + -47, '16:00', 60, public.precio_turno(40, v_hoy + -47, '16:00', 60),
         false, false, 4, '', now() + interval '-50 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_sara, -public.precio_turno(12, v_hoy + -47, '16:00', 60), 'reserva', 'Pádel Loma Colmenar · Pista de demostración', v_res, now() + interval '-50 days');
+    values (v_sara, -public.precio_turno(40, v_hoy + -47, '16:00', 60), 'reserva', 'Pádel Loma Colmenar · Pista de demostración', v_res, now() + interval '-50 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_marta, 17, 'Tabla 1', v_hoy + -44, '13:00', 60, public.precio_turno(15, v_hoy + -44, '13:00', 60),
+    values (v_marta, 17, 'Tabla 1', v_hoy + -44, '13:00', 60, public.precio_turno(45, v_hoy + -44, '13:00', 60),
         false, false, 4, '', now() + interval '-47 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_marta, -public.precio_turno(15, v_hoy + -44, '13:00', 60), 'reserva', 'Paddle surf con Ceuta Kayak · Tabla 1', v_res, now() + interval '-47 days');
+    values (v_marta, -public.precio_turno(45, v_hoy + -44, '13:00', 60), 'reserva', 'Paddle surf con Ceuta Kayak · Tabla 1', v_res, now() + interval '-47 days');
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, publica, mostrar_nombre, plazas, nota, creada)
-    values (v_marta, 17, 'Tabla 2', v_hoy + -47, '13:00', 60, public.precio_turno(15, v_hoy + -47, '13:00', 60),
+    values (v_marta, 17, 'Tabla 2', v_hoy + -47, '13:00', 60, public.precio_turno(45, v_hoy + -47, '13:00', 60),
         false, false, 4, '', now() + interval '-50 days')
     returning id into v_res;
     insert into public.movimientos (usuario_id, importe, tipo, concepto, referencia, creado)
-    values (v_marta, -public.precio_turno(15, v_hoy + -47, '13:00', 60), 'reserva', 'Paddle surf con Ceuta Kayak · Tabla 2', v_res, now() + interval '-50 days');
+    values (v_marta, -public.precio_turno(45, v_hoy + -47, '13:00', 60), 'reserva', 'Paddle surf con Ceuta Kayak · Tabla 2', v_res, now() + interval '-50 days');
 
     -- un bloqueo del gestor (mantenimiento)
     insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe, tipo, nota)
@@ -793,29 +793,29 @@ begin
     -- ---------- subastas de reventa (cada una sobre una reserva del vendedor) ----------
     begin
         insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe)
-        values (v_ana, 1, 'Pista 3', v_hoy + 0, lpad(least(20, greatest(10, extract(hour from now() at time zone 'Europe/Madrid')::integer + 4))::text, 2, '0') || ':00', 60, 20)
+        values (v_ana, 1, 'Pista 3', v_hoy + 0, lpad(least(20, greatest(10, extract(hour from now() at time zone 'Europe/Madrid')::integer + 4))::text, 2, '0') || ':00', 60, 40)
         returning id into v_res;
         insert into public.subastas (instalacion_id, titulo, deporte, fecha, hora, descripcion, precio_salida, incremento, fin,
             vendedor_id, tipo, pista, reserva_id, comision_pct, ipsi_pct)
-        select instalacion_id, 'Pádel La Marina', 'Pádel', fecha, hora, 'No puedo ir a mi reserva, la subasto. Incluye palas.', 10, 1,
+        select instalacion_id, 'Pádel La Marina', 'Pádel', fecha, hora, 'No puedo ir a mi reserva, la subasto. Incluye palas.', 20, 2,
             least(now() + interval '90 minutes', public.inicio_turno(fecha, hora)),
             usuario_id, 'reventa', pista, id, 15, 4
         from public.reservas where id = v_res
         returning id into v_sub;
         insert into public.pujas (subasta_id, usuario_id, cantidad, fecha)
-        values (v_sub, v_luis, 12, now() - interval '10 minutes');
+        values (v_sub, v_luis, 24, now() - interval '10 minutes');
         insert into public.pujas (subasta_id, usuario_id, cantidad, fecha)
-        values (v_sub, v_marta, 14, now() - interval '5 minutes');
+        values (v_sub, v_marta, 28, now() - interval '5 minutes');
     exception when others then
         raise notice 'Subasta de ejemplo omitida: %', sqlerrm;
     end;
     begin
         insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe)
-        values (v_lucia, 6, 'Pista 6', v_hoy + 2, lpad(least(20, greatest(10, extract(hour from now() at time zone 'Europe/Madrid')::integer + 6))::text, 2, '0') || ':00', 60, 15)
+        values (v_lucia, 6, 'Pista 6', v_hoy + 2, lpad(least(20, greatest(10, extract(hour from now() at time zone 'Europe/Madrid')::integer + 6))::text, 2, '0') || ':00', 60, 40)
         returning id into v_res;
         insert into public.subastas (instalacion_id, titulo, deporte, fecha, hora, descripcion, precio_salida, incremento, fin,
             vendedor_id, tipo, pista, reserva_id, comision_pct, ipsi_pct)
-        select instalacion_id, 'Club de Tenis y Pádel Loma Margarita', 'Tenis', fecha, hora, 'Me ha surgido un viaje. Pista de tenis cubierta.', 8, 1,
+        select instalacion_id, 'Club de Tenis y Pádel Loma Margarita', 'Tenis', fecha, hora, 'Me ha surgido un viaje. Pista de tenis cubierta.', 20, 2,
             least(now() + interval '240 minutes', public.inicio_turno(fecha, hora)),
             usuario_id, 'reventa', pista, id, 15, 4
         from public.reservas where id = v_res
@@ -825,19 +825,19 @@ begin
     end;
     begin
         insert into public.reservas (usuario_id, instalacion_id, pista, fecha, hora, duracion_min, importe)
-        values (v_ivan, 3, 'Pista 2', v_hoy + 1, lpad(least(20, greatest(10, extract(hour from now() at time zone 'Europe/Madrid')::integer + 18))::text, 2, '0') || ':00', 60, 15)
+        values (v_ivan, 3, 'Pista 2', v_hoy + 1, lpad(least(20, greatest(10, extract(hour from now() at time zone 'Europe/Madrid')::integer + 18))::text, 2, '0') || ':00', 60, 40)
         returning id into v_res;
         insert into public.subastas (instalacion_id, titulo, deporte, fecha, hora, descripcion, precio_salida, incremento, fin,
             vendedor_id, tipo, pista, reserva_id, comision_pct, ipsi_pct)
-        select instalacion_id, 'Tenis La Marina', 'Tenis', fecha, hora, 'Pista de tenis para mañana por la mañana.', 8, 1,
+        select instalacion_id, 'Tenis La Marina', 'Tenis', fecha, hora, 'Pista de tenis para mañana por la mañana.', 20, 2,
             least(now() + interval '20 minutes', public.inicio_turno(fecha, hora)),
             usuario_id, 'reventa', pista, id, 15, 4
         from public.reservas where id = v_res
         returning id into v_sub;
         insert into public.pujas (subasta_id, usuario_id, cantidad, fecha)
-        values (v_sub, v_ana, 9, now() - interval '10 minutes');
+        values (v_sub, v_ana, 22, now() - interval '10 minutes');
         insert into public.pujas (subasta_id, usuario_id, cantidad, fecha)
-        values (v_sub, v_paula, 10, now() - interval '5 minutes');
+        values (v_sub, v_paula, 26, now() - interval '5 minutes');
     exception when others then
         raise notice 'Subasta de ejemplo omitida: %', sqlerrm;
     end;

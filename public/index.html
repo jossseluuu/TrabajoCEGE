@@ -7,7 +7,8 @@
     <title>CeutaPlay | Reserva tu pista</title>
 
     <!-- Rutas relativas: necesarias para que funcione en https://usuario.github.io/TrabajoCEGE/ -->
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%BE%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/png" href="img/marca/favicon.png">
+    <meta name="theme-color" content="#123d2a">
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/tema.js"></script>
     <link rel="manifest" href="manifest.webmanifest">
@@ -24,7 +25,8 @@
     <section class="hero" id="inicio" aria-labelledby="home-title">
         <div class="hero-carousel" id="hero-carousel" role="region" aria-label="Fotos de instalaciones deportivas">
             <div class="hero-slides" id="hero-slides">
-                <img src="img/padel-loma-colmenar.jpg" alt="Pista azul de pádel vacía, imagen ilustrativa" data-caption="Pista de pádel · imagen ilustrativa" fetchpriority="high">
+                <img src="img/marca/ceuta-portada.webp" alt="Vista aérea de Ceuta y su bahía" data-caption="Ceuta · tierra y mar para hacer deporte" fetchpriority="high">
+                <img src="img/padel-loma-colmenar.jpg" alt="Pista azul de pádel vacía, imagen ilustrativa" data-caption="Pista de pádel · imagen ilustrativa" aria-hidden="true">
                 <img src="https://www.opsa.es/wp-content/uploads/2019/11/PHOTO-2019-10-25-21-19-29.jpg" alt="Campo de fútbol José Benoliel" data-caption="José Benoliel · Fútbol" aria-hidden="true">
                 <img src="https://static.wixstatic.com/media/3196bb_254c33eb094244a1a9c47af069a324ed~mv2.jpg/v1/fill/w_1000%2Ch_750%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/3196bb_254c33eb094244a1a9c47af069a324ed~mv2.jpg" alt="Zona de tenis y pádel del Parque Marítimo del Mediterráneo" data-caption="La Marina · Tenis y pádel" aria-hidden="true">
                 <img src="https://album.mediaset.es/eimg/2025/11/11/campo-jose-martinez-pirri-de-ceuta-001-jpeg-16-9-aspect-ratio-default-0_da39.jpg?w=1024" alt="Campo de fútbol José Martínez Pirri" data-caption="José Martínez Pirri · Fútbol" aria-hidden="true">
@@ -34,8 +36,10 @@
 
         <div class="container hero-content">
             <div class="hero-copy">
+                <span class="marca-claim">Reserva · Juega · Disfruta</span>
                 <h1 id="home-title">Tu próxima partida empieza <span>aquí.</span></h1>
-                <p data-i18n="portada-intro">Encuentra instalaciones de pádel, tenis y fútbol. Consulta sus turnos y reserva desde CeutaPlay.</p>
+                <span class="lema">Tu deporte, en Ceuta</span>
+                <p data-i18n="portada-intro">Pádel, tenis, fútbol, piscinas, kayak, paddle surf y piragüismo: consulta turnos y precios en CeutaPlay y reserva en un solo sitio.</p>
                 <form class="search-box" id="search-form" aria-label="Buscar instalaciones">
                     <div class="search-field">
                         <label for="deporte">Deporte</label>
@@ -50,7 +54,7 @@
         </div>
 
         <div class="container hero-carousel-bar">
-            <p id="hero-slide-caption" class="hero-slide-caption">Pista de pádel · imagen ilustrativa</p>
+            <p id="hero-slide-caption" class="hero-slide-caption">Ceuta · tierra y mar para hacer deporte</p>
         </div>
 
     </section>
@@ -153,7 +157,7 @@
         <div class="modal-box">
             <button type="button" class="modal-close" aria-label="Cerrar">×</button>
 
-            <h2 id="auth-title" class="modal-title">CEUTA<span>PLAY</span></h2>
+            <h2 id="auth-title" class="modal-title"><img class="logo-img logo-img--claro" src="img/marca/logo.png" alt="CeutaPlay" width="130" height="66"><img class="logo-img logo-img--oscuro" src="img/marca/logo-claro.png" alt="" aria-hidden="true" width="130" height="66"></h2>
 
             <div class="auth-tabs">
                 <button type="button" class="auth-tab active" data-tab="login">Iniciar sesión</button>
@@ -281,7 +285,7 @@
         <div class="container footer-content">
 
             <div>
-                <h2>CEUTA<span>PLAY</span></h2>
+                <h2 class="footer-logo"><img class="logo-img" src="img/marca/logo-claro.png" alt="CeutaPlay" width="130" height="66"></h2>
                 <p>Tu deporte, tu pista, tu momento.</p>
             </div>
 

@@ -7,16 +7,17 @@
 //   se guardan aquí.
 // Sube VERSION cuando cambie la lista de archivos.
 
-const VERSION = "ceutaplay-v1";
+const VERSION = "ceutaplay-v2";
 const ARCHIVOS = [
     "./", "index.html", "reservas.html", "comunidad.html", "perfil.html", "mapa.html", "login.html",
-    "registro.html", "gestor.html", "admin.html", "como-funciona.html", "legal.html",
+    "registro.html", "gestor.html", "admin.html", "como-funciona.html", "legal.html", "plan-financiero.html",
     "css/styles.css", "manifest.webmanifest",
     "js/tema.js", "js/i18n.js", "js/config.js", "js/data.js", "js/store.js", "js/nav.js", "js/auth.js",
     "js/avisos.js", "js/viento.js", "js/booking-storage.js", "js/main.js", "js/subastas.js", "js/portada.js",
     "js/reservas.js", "js/opiniones.js", "js/perfil.js", "js/comunidad.js", "js/comunidad-comun.js",
-    "js/gestor.js", "js/admin.js", "js/mapa.js", "js/login.js",
+    "js/gestor.js", "js/admin.js", "js/mapa.js", "js/login.js", "js/finanzas.js", "js/plan-financiero.js",
     "img/app/icono-192.png", "img/app/icono-512.png",
+    "img/marca/logo.png", "img/marca/logo-claro.png", "img/marca/favicon.png", "img/marca/ceuta-portada.webp", "img/marca/ceuta-cierre.webp",
 ];
 
 self.addEventListener("install", (event) => {
