@@ -93,6 +93,25 @@
             ir(Number(a.dataset.i));
         });
         menu.addEventListener("click", (e) => { if (e.target === menu) menu.close(); });
+
+        // Escena «Índice»: los apartados que vienen después, como tarjetas
+        const tarjetas = $("indice-escena");
+        if (tarjetas) {
+            const desde = escenas.findIndex((s) => s.id === "indice") + 1;
+            tarjetas.innerHTML = escenas.slice(desde).map((s, k) => {
+                const i = desde + k;
+                const titulo = EN ? s.dataset.enTitulo : s.dataset.titulo;
+                const h2 = s.querySelector(".esc-titulos h2");
+                const sub = h2 && h2.textContent.trim() !== titulo ? `<small>${h2.textContent.trim()}</small>` : "";
+                return `<li data-anim="pop" style="--d:${2 + k * 0.5}"><a href="#${s.id}" data-i="${i}"><b>${i + 1}</b><span>${titulo}${sub}</span></a></li>`;
+            }).join("");
+            tarjetas.addEventListener("click", (e) => {
+                const a = e.target.closest("a");
+                if (!a) return;
+                e.preventDefault();
+                ir(Number(a.dataset.i));
+            });
+        }
         $("pt-abrir-indice").addEventListener("click", abrirIndice);
     }
 

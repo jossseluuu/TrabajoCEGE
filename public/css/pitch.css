@@ -273,6 +273,25 @@ html:has(body.pitch-page.presentando) {
 .pt-btn--presentar { background: var(--pv); color: var(--pc); }
 .pt-btn--presentar:hover { background: var(--pv-2); }
 
+/* Escena «Índice» */
+.indice-escena { list-style: none; margin: 0.4em 0 0 !important; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8em; }
+.indice-escena a {
+    display: flex; align-items: center; gap: 0.75em; height: 100%;
+    padding: 0.8em 0.9em; border-radius: 0.9em;
+    background: var(--pc); border: 0.09em solid var(--pv); color: var(--pv); text-decoration: none;
+    box-shadow: 0 0.3em 0.8em rgba(18, 61, 42, 0.12);
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.indice-escena a:hover, .indice-escena a:focus-visible { background: var(--pv); color: var(--pc); transform: translateY(-0.15em); outline: none; }
+.indice-escena b {
+    flex: none; display: grid; place-items: center;
+    width: 2.3em; height: 2.3em; border-radius: 50%;
+    background: var(--pv); color: var(--pc); font-size: 0.95em;
+}
+.indice-escena a:hover b, .indice-escena a:focus-visible b { background: var(--po); }
+.indice-escena span { display: flex; flex-direction: column; font-weight: 800; font-size: 1.05em; line-height: 1.2; }
+.indice-escena small { font-weight: 500; font-size: 0.78em; opacity: 0.8; margin-top: 0.2em; }
+
 /* Índice completo */
 .pt-menu {
     width: min(46rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem);
@@ -304,6 +323,7 @@ html:has(body.pitch-page.presentando) {
 .pt-menu-lista a[aria-current="true"] b { background: var(--po); color: var(--pc); }
 .pt-menu-lista span { display: flex; flex-direction: column; font-weight: 700; font-size: 0.95rem; line-height: 1.2; }
 .pt-menu-lista small { font-weight: 500; font-size: 0.78rem; opacity: 0.75; margin-top: 0.1rem; }
+@media (max-width: 900px) { .indice-escena { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .pt-menu-lista { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; } }
 
 .pt-contador {

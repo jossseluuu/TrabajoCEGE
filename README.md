@@ -93,8 +93,8 @@ TrabajoGabi/
 
 ## 🆕 Fase 6: pestaña «Pitch»
 
-- **🎤 `pitch.html`** (en el menú para todo el mundo): el pitch de `CeutaPlay_Pitch.pdf` convertido en una web que se recorre deslizando. Son 17 escenas, cada una del alto de la pantalla, que se animan al entrar. El texto es el del PDF; se han actualizado las capturas del prototipo (`public/img/pitch/web-*.webp`), el número de instalaciones (se lee en directo de `data.js`) y la lista de funciones visibles.
-- **📑 Índice:** el botón «Índice» (o la tecla `I` mientras presentas) abre la lista de los 17 apartados; al pulsar uno vas al principio de esa escena.
+- **🎤 `pitch.html`** (en el menú para todo el mundo): el pitch de `CeutaPlay_Pitch.pdf` convertido en una web que se recorre deslizando. Son 18 escenas (las 17 del PDF más un índice tras la portada), cada una del alto de la pantalla, que se animan al entrar. El texto es el del PDF; se han actualizado las capturas del prototipo (`public/img/pitch/web-*.webp`), el número de instalaciones (se lee en directo de `data.js`) y la lista de funciones visibles.
+- **📑 Índice:** la escena 2 es un índice con todos los apartados, y el botón «Índice» (o la tecla `I` mientras presentas) abre la misma lista desde cualquier escena; al pulsar uno vas al principio de ese apartado.
 - **▶️ Presentar:** pantalla completa y una escena por pulsación (flechas, Av Pág / Re Pág, espacio, Inicio / Fin o un mando de presentaciones). Con `Esc` se sale.
 - **🔨 Simulador de puja** en la escena 6: una subasta de última hora con rivales simulados (1 s = 1 min) y la liquidación final con la comisión y el IPSI. Todo ocurre en el navegador; no toca la base de datos.
 - **📈 Datos en directo** en la escena 5 (instalaciones y subastas abiertas en Supabase), gráfico interactivo en la escena 14 y **QR** a la web en el cierre (`img/pitch/qr-web.svg`).
