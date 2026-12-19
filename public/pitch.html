@@ -98,6 +98,7 @@
         <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.8-1.6l9.9-10.2a.5.5 0 0 1 .9.5l-1.9 6A1 1 0 0 0 13 10h7a1 1 0 0 1 .8 1.6l-9.9 10.2a.5.5 0 0 1-.9-.5l1.9-6A1 1 0 0 0 11 14z"/></symbol>
         <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9z"/></symbol>
         <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+        <symbol id="i-lista" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
         <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
         <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></symbol>
         <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
@@ -109,6 +110,9 @@
     <div class="pt-controles" id="pt-controles">
         <button type="button" class="pt-btn pt-btn--presentar" id="pt-presentar" aria-pressed="false">
             <svg class="pt-i"><use href="#i-expand"/></svg><span data-en="Present">Presentar</span>
+        </button>
+        <button type="button" class="pt-btn" id="pt-abrir-indice" aria-haspopup="dialog" aria-controls="pt-menu">
+            <svg class="pt-i"><use href="#i-lista"/></svg><span data-en="Contents">Índice</span>
         </button>
         <button type="button" class="pt-btn" id="pt-idioma" lang="en" aria-label="Read in English" title="Read in English">EN</button>
     </div>
@@ -601,13 +605,13 @@
         </section>
 
         <!-- ===================== 14 · VIABILIDAD ===================== -->
-        <section class="escena escena--papel" id="viabilidad" data-titulo="Viabilidad" data-en-titulo="Viability">
+        <section class="escena escena--papel" id="viabilidad" data-titulo="Viabilidad financiera" data-en-titulo="Financial viability">
             <div class="esc-marco">
                 <span class="esc-pildora" data-en="Financial plan">Plan económico-financiero</span>
                 <header class="esc-cab">
                     <img class="esc-logo" src="img/marca/logo.png" alt="CeutaPlay" width="200" height="101">
                     <div class="esc-titulos">
-                        <h2 data-anim="sube" data-en="Economic viability">Viabilidad económica</h2>
+                        <h2 data-anim="sube" data-en="Financial viability">Viabilidad financiera</h2>
                         <p class="esc-sub manuscrita" data-anim="sube" style="--d:1" data-en="2027-2030 forecast">Previsión 2027-2030</p>
                     </div>
                 </header>
@@ -644,7 +648,7 @@
                         </div>
                     </div>
                 </div>
-                <p class="banda banda--clara via-nota" data-anim="sube" style="--d:10" data-en="<strong>2027 volume: €183,660 (padel and tennis 79.5%).</strong> The plan records the total amount of bookings as sales; CeutaPlay's net commission income is <strong>[PENDING VALIDATION]</strong>, as are the NPV and IRR, calculated on fixed assets of €28,938.50."><strong>Volumen 2027: 183.660&nbsp;€ (pádel y tenis 79,5&nbsp;%).</strong> El plan registra como ventas el importe total de las reservas; el ingreso neto por comisión de CeutaPlay queda <strong>[PENDIENTE DE VALIDACIÓN]</strong>, igual que el VAN y la TIR, calculados sobre un inmovilizado de 28.938,50&nbsp;€.</p>
+                <p class="banda banda--clara via-nota" data-anim="sube" style="--d:10" data-en="<strong>2027 volume: €183,660 (padel and tennis 79.5%).</strong> The plan records the total amount of bookings as sales. NPV and IRR are calculated on fixed assets of €28,938.50."><strong>Volumen 2027: 183.660&nbsp;€ (pádel y tenis 79,5&nbsp;%).</strong> El plan registra como ventas el importe total de las reservas. El VAN y la TIR se calculan sobre un inmovilizado de 28.938,50&nbsp;€.</p>
             </div>
             <span class="esc-num">14</span>
         </section>
@@ -740,6 +744,15 @@
             <a class="cierre-arriba" href="#portada" aria-label="Volver al principio" data-en-aria="Back to the start"><svg class="pt-i"><use href="#i-arrow-up"/></svg></a>
         </section>
     </main>
+
+    <!-- ===================== ÍNDICE ===================== -->
+    <dialog class="pt-menu" id="pt-menu" aria-labelledby="pt-menu-titulo">
+        <header class="pt-menu-cab">
+            <h2 id="pt-menu-titulo" data-en="Contents">Índice</h2>
+            <form method="dialog"><button class="sim-cerrar" aria-label="Cerrar" data-en-aria="Close"><svg class="pt-i"><use href="#i-x"/></svg></button></form>
+        </header>
+        <ol class="pt-menu-lista" id="pt-menu-lista"></ol>
+    </dialog>
 
     <!-- ===================== SIMULADOR DE PUJA ===================== -->
     <dialog class="simulador" id="simulador" aria-labelledby="sim-titulo">

@@ -75,6 +75,34 @@
             e.preventDefault();
             ir(Number(a.dataset.i));
         });
+
+        // Índice completo: cada apartado lleva al principio de su escena
+        const menu = $("pt-menu");
+        const lista = $("pt-menu-lista");
+        lista.innerHTML = escenas.map((s, i) => {
+            const titulo = EN ? s.dataset.enTitulo : s.dataset.titulo;
+            const h2 = s.querySelector(".esc-titulos h2");
+            const sub = h2 && h2.textContent.trim() !== titulo ? `<small>${h2.textContent.trim()}</small>` : "";
+            return `<li><a href="#${s.id}" data-i="${i}"><b>${i + 1}</b><span>${titulo}${sub}</span></a></li>`;
+        }).join("");
+        lista.addEventListener("click", (e) => {
+            const a = e.target.closest("a");
+            if (!a) return;
+            e.preventDefault();
+            menu.close();
+            ir(Number(a.dataset.i));
+        });
+        menu.addEventListener("click", (e) => { if (e.target === menu) menu.close(); });
+        $("pt-abrir-indice").addEventListener("click", abrirIndice);
+    }
+
+    function abrirIndice() {
+        const menu = $("pt-menu");
+        if (menu.open) return;
+        const enlaces = [...document.querySelectorAll("#pt-menu-lista a")];
+        enlaces.forEach((a, n) => a.setAttribute("aria-current", n === actual ? "true" : "false"));
+        menu.showModal();
+        enlaces[actual]?.focus();
     }
 
     function ir(i) {
@@ -379,7 +407,7 @@
 
         document.addEventListener("keydown", (e) => {
             if (!document.body.classList.contains("presentando")) return;
-            if ($("simulador").open || e.altKey || e.ctrlKey || e.metaKey) return;
+            if ($("simulador").open || $("pt-menu").open || e.altKey || e.ctrlKey || e.metaKey) return;
             if (e.target.closest("input, textarea, select")) return;
             if ((e.key === "Enter" || e.key === " ") && e.target.closest("button, a")) return;
             const sig = ["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"];
@@ -388,6 +416,7 @@
             else if (ant.includes(e.key)) { e.preventDefault(); ir(actual - 1); }
             else if (e.key === "Home") { e.preventDefault(); ir(0); }
             else if (e.key === "End") { e.preventDefault(); ir(escenas.length - 1); }
+            else if (e.key === "i" || e.key === "I") { e.preventDefault(); abrirIndice(); }
         });
     }
 
