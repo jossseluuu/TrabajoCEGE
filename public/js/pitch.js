@@ -461,6 +461,7 @@
                 .map((nombre, k) => ({ nombre, max: [31, 28, 25][k] + Math.floor(Math.random() * 4) }));
             st = { precio: null, lider: null, restante: DURACION, rivales, reloj: null, fin: false };
             $("sim-historial").innerHTML = "";
+            dlg.classList.remove("terminada");
             $("sim-final").hidden = true;
             $("sim-pujar-zona").hidden = false;
             $("sim-tarifa").textContent = cc(TARIFA);
@@ -530,6 +531,7 @@
             pintar();
             if (st.lider) $("sim-precio-etq").textContent = t("Precio final", "Final price");
             $("sim-pujar-zona").hidden = true;
+            dlg.classList.add("terminada");
             const precio = st.precio ?? 0;
             const gana = st.lider === "tu";
             const ganador = gana ? t("Tú", "You") : st.lider;

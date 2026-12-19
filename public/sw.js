@@ -7,7 +7,7 @@
 //   se guardan aquí.
 // Sube VERSION cuando cambie la lista de archivos.
 
-const VERSION = "ceutaplay-v6";
+const VERSION = "ceutaplay-v7";
 const ARCHIVOS = [
     "./", "index.html", "reservas.html", "comunidad.html", "perfil.html", "mapa.html", "login.html",
     "registro.html", "gestor.html", "admin.html", "como-funciona.html", "legal.html", "pitch.html",
