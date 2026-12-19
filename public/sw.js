@@ -7,15 +7,15 @@
 //   se guardan aquí.
 // Sube VERSION cuando cambie la lista de archivos.
 
-const VERSION = "ceutaplay-v2";
+const VERSION = "ceutaplay-v3";
 const ARCHIVOS = [
     "./", "index.html", "reservas.html", "comunidad.html", "perfil.html", "mapa.html", "login.html",
-    "registro.html", "gestor.html", "admin.html", "como-funciona.html", "legal.html", "plan-financiero.html",
+    "registro.html", "gestor.html", "admin.html", "como-funciona.html", "legal.html",
     "css/styles.css", "manifest.webmanifest",
     "js/tema.js", "js/i18n.js", "js/config.js", "js/data.js", "js/store.js", "js/nav.js", "js/auth.js",
     "js/avisos.js", "js/viento.js", "js/booking-storage.js", "js/main.js", "js/subastas.js", "js/portada.js",
     "js/reservas.js", "js/opiniones.js", "js/perfil.js", "js/comunidad.js", "js/comunidad-comun.js",
-    "js/gestor.js", "js/admin.js", "js/mapa.js", "js/login.js", "js/finanzas.js", "js/plan-financiero.js",
+    "js/gestor.js", "js/admin.js", "js/mapa.js", "js/login.js", "js/plan-financiero.js",
     "img/app/icono-192.png", "img/app/icono-512.png",
     "img/marca/logo.png", "img/marca/logo-claro.png", "img/marca/favicon.png", "img/marca/ceuta-portada.webp", "img/marca/ceuta-cierre.webp",
 ];
@@ -39,8 +39,13 @@ self.addEventListener("fetch", (event) => {
     if (peticion.method !== "GET" || url.origin !== self.location.origin) return;
 
     // Primero la red (así siempre se ve la última versión publicada); sin
-    // conexión, lo guardado la última vez
-    event.respondWith(caches.open(VERSION).then((cache) => fetch(peticion)
+    // conexión, lo guardado la última vez. "no-cache" obliga a preguntar al
+    // servidor aunque el navegador tenga una copia reciente (GitHub Pages la
+    // da por buena 10 minutos), para que un despliegue se vea al recargar.
+    const red = peticion.mode === "navigate"
+        ? fetch(peticion.url, { cache: "no-cache", credentials: "same-origin" })
+        : fetch(peticion, { cache: "no-cache" });
+    event.respondWith(caches.open(VERSION).then((cache) => red
         .then((respuesta) => {
             if (respuesta.ok) cache.put(peticion, respuesta.clone());
             return respuesta;

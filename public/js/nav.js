@@ -32,13 +32,14 @@ const Nav = (() => {
             { href: "reservas.html", texto: "Reservar", pagina: "reservas" },
             { href: `${base}#subastas`, texto: "Subastas" },
             { href: "comunidad.html", texto: "Comunidad", pagina: "comunidad" },
-            { href: "plan-financiero.html", texto: "Plan financiero", pagina: "finanzas" },
         ];
         if (usuario && !usuario.admin && Store.gestiona().length) {
             lista.push({ href: "gestor.html", texto: "Panel gestor", pagina: "gestor", clase: "nav-admin" });
         }
         if (usuario && usuario.admin) {
             lista.push({ href: "admin.html", texto: "Panel admin", pagina: "admin", clase: "nav-admin" });
+            // El plan financiero es información interna: solo para administradores
+            lista.push({ href: "plan-financiero.html", texto: "Plan financiero", pagina: "finanzas", clase: "nav-admin" });
         }
         return lista.map((e) => `
             <a href="${e.href}" class="${e.clase || ""}"
@@ -135,7 +136,6 @@ const Nav = (() => {
         enlaces.setAttribute("aria-label", "Información");
         enlaces.innerHTML = `
             <a href="como-funciona.html">Cómo funciona</a>
-            <a href="plan-financiero.html">Plan financiero</a>
             <a href="legal.html#privacidad">Privacidad</a>
             <a href="legal.html#cookies">Cookies</a>
             <a href="legal.html#condiciones">Condiciones de uso</a>

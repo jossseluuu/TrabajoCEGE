@@ -1,4 +1,4 @@
-// Página plan-financiero.html: pinta la plantilla financiera (js/finanzas.js,
+// Página plan-financiero.html (solo administradores): pinta la plantilla financiera (js/finanzas.js,
 // generado desde el .xls) y las tarifas de js/data.js.
 //
 // Gráficos en SVG hechos a mano, sin librerías. Colores por variables CSS
@@ -375,6 +375,24 @@
         });
     }
 
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
-    else iniciar();
+    // Solo administradores: sin sesión, al login; sin permisos, aviso.
+    // (Es un control de la web; los datos en sí van en js/finanzas.js.)
+    let pintado = false;
+    function comprobarAcceso() {
+        $("fin-cargando").hidden = true;
+        if (!requireLogin()) return;
+        const admin = Boolean(Store.usuarioActual()?.admin);
+        $("fin-denegado").hidden = admin;
+        $("fin-contenido").hidden = !admin;
+        if (admin && !pintado) {
+            pintado = true;
+            iniciar();
+        }
+    }
+
+    Store.inicializar().then(comprobarAcceso).catch((e) => {
+        console.error(e);
+        $("fin-cargando").textContent = "No se ha podido comprobar la sesión. Recarga la página.";
+    });
+    document.addEventListener("sesion-cambiada", comprobarAcceso);
 })();

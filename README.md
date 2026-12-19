@@ -54,7 +54,7 @@ TrabajoGabi/
 │   ├── comunidad.html        ← partidos abiertos, jugadores y ranking
 │   ├── gestor.html           ← panel del gestor de una instalación
 │   ├── como-funciona.html    ← guía de uso y preguntas frecuentes
-│   ├── plan-financiero.html  ← plan económico-financiero 2027-2030
+│   ├── plan-financiero.html  ← plan económico-financiero 2027-2030 (solo administradores)
 │   ├── legal.html            ← aviso legal, privacidad, cookies y condiciones
 │   ├── manifest.webmanifest  ← datos de la app instalable
 │   ├── sw.js                 ← service worker (app instalable y sin conexión)
@@ -95,7 +95,7 @@ TrabajoGabi/
 - **🎨 Identidad CeutaPlay** (la de la presentación y el trabajo escrito): verde oscuro `#123D2A`, verde claro `#78A94B` y beige `#F4F1E7`; tipografía Montserrat y Caveat para las frases de acento («Tu deporte, en Ceuta»). Logo, favicon e iconos de la app en `public/img/marca/` y `public/img/app/`. El verde claro no tiene contraste suficiente para texto: se usa solo en rellenos e iconos.
 - **💶 Tarifas del plan financiero:** cada deporte cuesta lo que fija la hoja INGRESOS de la plantilla (en CeutaCoins, 1 CC = 1 €): pádel y tenis 40, fútbol 80, paddle surf 45, piragüismo 15, kayak 12 y natación 5. Están en `TARIFAS_CC` de `public/js/data.js`.
 - **🏊 Piscina del ICD:** nueva instalación municipal (natación) que se reserva por calle, como el resto de instalaciones del ICD.
-- **📊 Página «Plan financiero»** (`plan-financiero.html`): resumen, tarifas por instalación, volumen y resultado 2027-2030, gastos, punto muerto, simulador, cuenta de resultados, inversión y préstamo, ratios, VAN y TIR. Los datos salen del `.xls` con `python herramientas/generar-finanzas.py` (necesita `pip install xlrd`).
+- **📊 Página «Plan financiero»** (`plan-financiero.html`, solo para administradores: aparece en el menú y en el panel admin al entrar con una cuenta con `es_admin`): resumen, tarifas por instalación, volumen y resultado 2027-2030, gastos, punto muerto, simulador, cuenta de resultados, inversión y préstamo, ratios, VAN y TIR. Los datos salen del `.xls` con `python herramientas/generar-finanzas.py` (necesita `pip install xlrd`).
 - **🗄️ Datos de demostración:** `supabase/datos-pitch.sql` rellena el servidor con reservas de los últimos 7 días y las 2 próximas semanas, partidos abiertos, subastas de reventa variadas, subastas de última hora con pujas y subastas ya adjudicadas. Se puede ejecutar varias veces: borra lo que creó la vez anterior.
 
 ### ✅ Antes del pitch (21-12-2026, 15:30)
