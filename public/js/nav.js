@@ -4,7 +4,7 @@
 // Cada página solo necesita:
 //   <header class="navbar" id="site-header" data-pagina="inicio"></header>
 // y cargar este archivo después de store.js. Valores de data-pagina:
-// inicio, mapa, reservas, comunidad, perfil, gestor, admin, login, registro.
+// inicio, mapa, reservas, comunidad, pitch, perfil, gestor, admin, login, registro.
 // Si la página carga también js/avisos.js (y js/viento.js), aparece la campana.
 //
 // En la página principal los botones de entrar/registrarse abren la ventana
@@ -32,6 +32,7 @@ const Nav = (() => {
             { href: "reservas.html", texto: "Reservar", pagina: "reservas" },
             { href: `${base}#subastas`, texto: "Subastas" },
             { href: "comunidad.html", texto: "Comunidad", pagina: "comunidad" },
+            { href: "pitch.html", texto: "Pitch", pagina: "pitch" },
         ];
         if (usuario && !usuario.admin && Store.gestiona().length) {
             lista.push({ href: "gestor.html", texto: "Panel gestor", pagina: "gestor", clase: "nav-admin" });

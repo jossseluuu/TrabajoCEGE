@@ -18,7 +18,7 @@ window.Tema = (() => {
             meta.name = "theme-color";
             document.head.append(meta);
         }
-        meta.content = tema === "oscuro" ? "#0b1120" : "#2563eb";
+        meta.content = tema === "oscuro" ? "#0d1813" : "#123d2a";
     }
 
     aplicar(preferido());

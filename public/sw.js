@@ -7,17 +7,19 @@
 //   se guardan aquí.
 // Sube VERSION cuando cambie la lista de archivos.
 
-const VERSION = "ceutaplay-v3";
+const VERSION = "ceutaplay-v4";
 const ARCHIVOS = [
     "./", "index.html", "reservas.html", "comunidad.html", "perfil.html", "mapa.html", "login.html",
-    "registro.html", "gestor.html", "admin.html", "como-funciona.html", "legal.html",
-    "css/styles.css", "manifest.webmanifest",
+    "registro.html", "gestor.html", "admin.html", "como-funciona.html", "legal.html", "pitch.html",
+    "css/styles.css", "css/pitch.css", "manifest.webmanifest",
     "js/tema.js", "js/i18n.js", "js/config.js", "js/data.js", "js/store.js", "js/nav.js", "js/auth.js",
     "js/avisos.js", "js/viento.js", "js/booking-storage.js", "js/main.js", "js/subastas.js", "js/portada.js",
     "js/reservas.js", "js/opiniones.js", "js/perfil.js", "js/comunidad.js", "js/comunidad-comun.js",
-    "js/gestor.js", "js/admin.js", "js/mapa.js", "js/login.js", "js/plan-financiero.js",
+    "js/gestor.js", "js/admin.js", "js/mapa.js", "js/login.js", "js/plan-financiero.js", "js/pitch.js",
     "img/app/icono-192.png", "img/app/icono-512.png",
     "img/marca/logo.png", "img/marca/logo-claro.png", "img/marca/favicon.png", "img/marca/ceuta-portada.webp", "img/marca/ceuta-cierre.webp",
+    "img/pitch/onda.webp", "img/pitch/papel.webp", "img/pitch/pelota-pista.webp", "img/pitch/movil.webp", "img/pitch/logo-pegatina.webp",
+    "img/pitch/qr-web.svg", "img/pitch/web-portada.webp", "img/pitch/web-instalaciones.webp", "img/pitch/web-subastas.webp", "img/pitch/web-mapa.webp",
 ];
 
 self.addEventListener("install", (event) => {

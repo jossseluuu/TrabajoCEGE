@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pitch | CeutaPlay</title>
+    <meta name="description" content="El pitch empresarial de CeutaPlay, la plataforma que conecta deportistas e instalaciones de Ceuta: problema, solución, subastas, mercado, viabilidad y equipo.">
+    <link rel="icon" type="image/png" href="img/marca/favicon.png">
+    <meta name="theme-color" content="#123d2a">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pitch.css">
+    <script src="js/tema.js"></script>
+    <!-- El pitch tiene siempre los colores de la presentación: sin modo oscuro -->
+    <script>document.documentElement.dataset.tema = "claro";</script>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+    <link rel="preload" as="image" href="img/marca/ceuta-portada.webp">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/store.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/i18n.js" defer></script>
+    <script src="js/nav.js" defer></script>
+    <script src="js/viento.js" defer></script>
+    <script src="js/avisos.js" defer></script>
+    <script src="js/pitch.js" defer></script>
+    <noscript><style>[data-anim] { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body class="pitch-page">
+    <header class="navbar" id="site-header" data-pagina="pitch"></header>
+
+    <!-- Iconos (trazo, 24×24) -->
+    <svg class="pt-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="i-user-search" viewBox="0 0 24 24"><circle cx="10" cy="7" r="4"/><path d="M10.3 15H7a4 4 0 0 0-4 4v2"/><circle cx="17" cy="17" r="3"/><path d="m21 21-1.9-1.9"/></symbol>
+        <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+        <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M3 7h18M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+        <symbol id="i-calendar-x" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M10 14l4 4M14 14l-4 4"/></symbol>
+        <symbol id="i-calendar-check" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18m-12 6 2 2 4-4"/></symbol>
+        <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/></symbol>
+        <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></symbol>
+        <symbol id="i-message-off" viewBox="0 0 24 24"><path d="M20.5 14.9A9 9 0 0 0 9.1 3.5M2 2l20 20M5.6 5.6C3 8.3 2.3 12.5 4 16.1L2 22l5.9-2c3.6 1.8 7.8 1 10.5-1.6"/></symbol>
+        <symbol id="i-gavel" viewBox="0 0 24 24"><path d="m14 13-7.5 7.5a2.1 2.1 0 0 1-3-3L11 10M16 16l6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/></symbol>
+        <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2-1.2.5-2 2-2 3.8M14 14.7V17c0 .6.5 1 1 1.2 1.2.5 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0z"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+        <symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></symbol>
+        <symbol id="i-badge-percent" viewBox="0 0 24 24"><path d="M3.9 8.6a4 4 0 0 1 4.7-4.7 4 4 0 0 1 6.8 0 4 4 0 0 1 4.7 4.7 4 4 0 0 1 0 6.8 4 4 0 0 1-4.7 4.7 4 4 0 0 1-6.8 0 4 4 0 0 1-4.7-4.7 4 4 0 0 1 0-6.8z"/><path d="m15 9-6 6M9 9h.01M15 15h.01"/></symbol>
+        <symbol id="i-dollar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 18V6"/></symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+        <symbol id="i-user-check" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m14-10 2 2 4-4"/></symbol>
+        <symbol id="i-user-plus" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M19 8v6M22 11h-6"/></symbol>
+        <symbol id="i-user-x" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M17 8l5 5M22 8l-5 5"/></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.9"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+        <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M14 4.1 12 6M5.1 8l-2.9-.8M6 12l-1.9 2M7.2 2.2 8 5.1M9 9.5l4.4 12a.5.5 0 0 0 .9 0l1.9-5.4 5.4-1.9a.5.5 0 0 0 0-.9z"/></symbol>
+        <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+        <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4m-3-10 2 2 4-4"/></symbol>
+        <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1zM12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2zM9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
+        <symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+        <symbol id="i-store" viewBox="0 0 24 24"><path d="M2 7l2-4h16l2 4M4 7v13h16V7M2 7h20M9 20v-6h6v6"/></symbol>
+        <symbol id="i-window" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></symbol>
+        <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+        <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></symbol>
+        <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></symbol>
+        <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/></symbol>
+        <symbol id="i-zap-off" viewBox="0 0 24 24"><path d="M10.5 4.2 13 2l-1 7M18.6 13.5 20 12h-4M16.1 16.1 11 22l1-8H4l3.9-4.5M2 2l20 20"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4M12 16h.01"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+        <symbol id="i-copy-x" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2M12 12l6 6M18 12l-6 6"/></symbol>
+        <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></symbol>
+        <symbol id="i-euro" viewBox="0 0 24 24"><path d="M4 10h12M4 14h9M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></symbol>
+        <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M9 2v2M15 20v2M9 20v2M2 15h2M2 9h2M20 15h2M20 9h2"/></symbol>
+        <symbol id="i-wind" viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/></symbol>
+        <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></symbol>
+        <symbol id="i-trending" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17M16 7h6v6"/></symbol>
+        <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3M14 14l2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a5.8 5.8 0 0 1 7.1-.9l.5.3a2 2 0 0 0 1.4.3L21 4M21 3l1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></symbol>
+        <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C9.5 3 12 8 12 8s2.5-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+        <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3zM11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+        <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
+        <symbol id="i-package" viewBox="0 0 24 24"><path d="m7.5 4.3 9 5.2M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></symbol>
+        <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.1 6 9 3.5 3 6v14.5L9 18l5.1 2.5L21 18V3.5z"/><path d="M9 3.5V18M15 6v14.5"/></symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+        <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+        <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+        <symbol id="i-heart-hand" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/><path d="M12 5 9 8a2.1 2.1 0 0 0 3 3l2-2 3 3"/></symbol>
+        <symbol id="i-venus" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M12 15v7M9 19h6"/></symbol>
+        <symbol id="i-school" viewBox="0 0 24 24"><path d="M14 22v-4a2 2 0 0 0-4 0v4M18 10l4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2M18 5v17M4 6l8-4 8 4M6 5v17"/><circle cx="12" cy="9" r="2"/></symbol>
+        <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol>
+        <symbol id="i-access" viewBox="0 0 24 24"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1M5 8l3-3 5.5 3-2.4 3.5M4.2 14.5a5 5 0 0 0 6.9 5.3M13.8 17.5a5 5 0 0 0-6.9-5.3"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3M12 9v4M12 17h.01"/></symbol>
+        <symbol id="i-storm" viewBox="0 0 24 24"><path d="M6 16.3A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 .5 9M13 12l-3 5h4l-3 5"/></symbol>
+        <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.8-1.6l9.9-10.2a.5.5 0 0 1 .9.5l-1.9 6A1 1 0 0 0 13 10h7a1 1 0 0 1 .8 1.6l-9.9 10.2a.5.5 0 0 1-.9-.5l1.9-6A1 1 0 0 0 11 14z"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9z"/></symbol>
+        <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    </svg>
+
+    <!-- Progreso, índice y controles -->
+    <div class="pt-progreso" aria-hidden="true"><span id="pt-barra"></span></div>
+    <nav class="pt-indice" id="pt-indice" aria-label="Escenas del pitch" data-en-aria="Pitch scenes"></nav>
+    <div class="pt-controles" id="pt-controles">
+        <button type="button" class="pt-btn pt-btn--presentar" id="pt-presentar" aria-pressed="false">
+            <svg class="pt-i"><use href="#i-expand"/></svg><span data-en="Present">Presentar</span>
+        </button>
+        <button type="button" class="pt-btn" id="pt-idioma" lang="en" aria-label="Read in English" title="Read in English">EN</button>
+    </div>
+    <p class="pt-contador" id="pt-contador" aria-live="polite"></p>
+
+    <main id="pitch" class="pitch">
+
+        <!-- ===================== 1 · PORTADA ===================== -->
+        <section class="escena escena--portada" id="portada" data-titulo="Portada" data-en-titulo="Cover">
+            <img class="pt-fondo" src="img/marca/ceuta-portada.webp" alt="" aria-hidden="true" data-paralaje="0.25">
+            <img class="pt-onda pt-onda--arriba" src="img/pitch/onda.webp" alt="" aria-hidden="true">
+            <img class="pt-onda pt-onda--abajo" src="img/pitch/onda.webp" alt="" aria-hidden="true">
+            <div class="esc-marco portada">
+                <ul class="portada-deportes" aria-label="Deportes" data-en-aria="Sports">
+                    <li data-anim="baja" style="--d:6" title="Pádel"><svg viewBox="0 0 24 24"><ellipse cx="10" cy="9" rx="6" ry="7" transform="rotate(-35 10 9)"/><path d="m14 14 6 7M7 6h.01M10 5h.01M8 9h.01M11 8h.01M13 7h.01M9 12h.01M12 11h.01"/></svg></li>
+                    <li data-anim="baja" style="--d:7" title="Tenis"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6a9 9 0 0 1 0 12.8M18.4 5.6a9 9 0 0 0 0 12.8"/></svg></li>
+                    <li data-anim="baja" style="--d:8" title="Fútbol"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10zM12 7V3M16 10l4-1M14.5 14.5 17 18M9.5 14.5 7 18M8 10 4 9"/></svg></li>
+                    <li data-anim="baja" style="--d:9" title="Kayak"><svg viewBox="0 0 24 24"><path d="M4 20 20 4M17 2l5 5-3 1-3-3zM7 22l-5-5 3-1 3 3z"/></svg></li>
+                    <li data-anim="baja" style="--d:10" title="Paddle surf"><svg viewBox="0 0 24 24"><path d="M12 2c3 3 4 8 4 12s-1.5 8-4 8-4-4-4-8 1-9 4-12zM12 6v12"/></svg></li>
+                </ul>
+                <div class="portada-centro">
+                    <h1 class="portada-logo" data-anim="pin"><img src="img/marca/logo.png" alt="CeutaPlay" width="520" height="264"></h1>
+                    <p class="portada-claim" data-anim="sube" style="--d:4">Reserva · Juega · Disfruta</p>
+                    <p class="portada-lema" data-anim="sube" style="--d:6">Tu deporte, en Ceuta</p>
+                    <svg class="portada-subrayado" viewBox="0 0 300 20" aria-hidden="true"><path d="M5 15 C 90 2, 210 2, 295 12" pathLength="1"/></svg>
+                </div>
+                <footer class="portada-pie" data-anim="sube" style="--d:8">
+                    <p class="portada-asignatura" data-en="Business creation and entrepreneurial management · Business pitch">Creación de empresa y gestión emprendedora · Pitch empresarial</p>
+                    <p class="portada-nombres">Lucía Roldán León · Nihad Ahmed Ahmed · Ana Granado González · José Luis López López</p>
+                </footer>
+                <a class="portada-desliza" href="#jueves" data-en="Scroll">Desliza<span aria-hidden="true">↓</span></a>
+            </div>
+        </section>
+
+        <!-- ===================== 2 · JUEVES, 20:00 ===================== -->
+        <section class="escena escena--verde" id="jueves" data-titulo="Jueves, 20:00" data-en-titulo="Thursday, 8 pm">
+            <img class="pt-onda pt-onda--hoja" src="img/pitch/onda.webp" alt="" aria-hidden="true">
+            <div class="esc-marco jueves">
+                <div class="jueves-texto">
+                    <img class="jueves-logo" src="img/marca/logo-claro.png" alt="CeutaPlay" width="180" height="91" data-anim="sube">
+                    <h2 class="jueves-titulo">
+                        <span data-anim="sube" style="--d:1" data-en="Thursday, 8 pm.">Jueves, 20:00.</span>
+                        <span class="jueves-oliva" data-anim="sube" style="--d:3" data-en="Nobody has<br>a court.">Nadie tiene<br>pista.</span>
+                    </h2>
+                    <p class="jueves-p" data-anim="sube" style="--d:5" data-en="In Ceuta there are athletes who can't find a place to play and, at the same time, facilities that lose opportunities because of empty slots.">En Ceuta hay deportistas que no encuentran dónde jugar y, al mismo tiempo, instalaciones que pierden oportunidades por tener turnos vacíos.</p>
+                    <p class="jueves-lema manuscrita" data-anim="sube" style="--d:7" data-en="Players without courts. Courts without players.">Jugadores sin pista. Pistas sin jugadores.</p>
+                </div>
+                <div class="jueves-chat">
+                    <div class="chat" data-anim="der" style="--d:2" role="img" aria-label="Conversación de WhatsApp del grupo de pádel: nadie consigue pista a las 20:00." data-en-aria="WhatsApp chat of the padel group: nobody can get a court at 8 pm.">
+                        <div class="chat-cab">
+                            <strong data-en="Padel · club group">Pádel · grupo del club</strong>
+                            <span>Ana, Nihad, Lucía, José Luis</span>
+                        </div>
+                        <ol class="chat-cuerpo" id="chat-cuerpo">
+                            <li class="msj msj--yo" data-en="Do you have a court today at 8 pm for four?<time>19:12</time>">¿Tenéis pista hoy a las 20:00 para cuatro?<time>19:12</time></li>
+                            <li class="msj" data-en="I'll confirm later<time>19:40</time>">Te confirmo luego<time>19:40</time></li>
+                            <li class="msj msj--yo" data-en="What about the other club? I'm calling and it's busy…<time>19:41</time>">¿Y en el otro club? Llamo y comunica…<time>19:41</time></li>
+                            <li class="msj" data-en="We only have 10:30 pm left<time>19:55</time>">Solo nos queda a las 22:30<time>19:55</time></li>
+                            <li class="msj msj--yo" data-en="Never mind, another day<time>19:56</time>">Nada, otro día será<time>19:56</time></li>
+                            <li class="msj msj--escribe" aria-hidden="true"><span></span><span></span><span></span></li>
+                        </ol>
+                    </div>
+                    <figure class="jueves-foto" data-anim="foto">
+                        <img src="img/pitch/pelota-pista.webp" alt="Pelota de tenis sobre una pista vacía con Ceuta al fondo" data-en-alt="Tennis ball on an empty court with Ceuta in the background" width="460" height="416">
+                    </figure>
+                    <p class="jueves-pie manuscrita" data-anim="sube" data-en="…and two streets away, an empty court.">…y a dos calles, una pista vacía.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 3 · EL PROBLEMA ===================== -->
+        <section class="escena escena--papel" id="problema" data-titulo="El problema" data-en-titulo="The problem">
+            <div class="esc-marco">
+                <span class="esc-pildora" data-en="The problem">El problema</span>
+                <header class="esc-cab">
+                    <img class="esc-logo" src="img/marca/logo.png" alt="CeutaPlay" width="200" height="101">
+                    <div class="esc-titulos">
+                        <h2 data-anim="sube" data-en="The problem: two losses at once">El problema: dos pérdidas a la vez</h2>
+                        <p class="esc-sub manuscrita" data-anim="sube" style="--d:1" data-en="Two sides of the same empty slot">Dos caras del mismo hueco vacío</p>
+                    </div>
+                    <p class="esc-nota manuscrita" data-anim="sube" style="--d:2" data-en="The real rival: the WhatsApp group">El rival real: el grupo de WhatsApp</p>
+                </header>
+                <div class="problema">
+                    <article class="tarjeta tarjeta--clara problema-lado" data-anim="izq" style="--d:2">
+                        <h3><svg class="pt-i pt-i--grande"><use href="#i-user-search"/></svg><span data-en="The athlete">El deportista</span></h3>
+                        <hr>
+                        <ul class="lista-iconos">
+                            <li><svg class="pt-i"><use href="#i-phone"/></svg><span data-en="Calling, messaging or going to each facility">Llamar, escribir o ir a cada instalación</span></li>
+                            <li><svg class="pt-i"><use href="#i-layers"/></svg><span data-en="Scattered schedules, prices and availability">Horarios, precios y disponibilidad dispersos</span></li>
+                            <li><svg class="pt-i"><use href="#i-scale"/></svg><span data-en="Comparing options is almost impossible">Comparar opciones es casi imposible</span></li>
+                        </ul>
+                    </article>
+                    <div class="problema-distinto" data-anim="pop" style="--d:6" role="img" aria-label="distinto de" data-en-aria="not equal to">≠</div>
+                    <article class="tarjeta tarjeta--oscura problema-lado" data-anim="der" style="--d:2">
+                        <h3><svg class="pt-i pt-i--grande"><use href="#i-building"/></svg><span data-en="The facility">La instalación</span></h3>
+                        <hr>
+                        <ul class="lista-iconos">
+                            <li><svg class="pt-i"><use href="#i-calendar-x"/></svg><span data-en="Last-minute cancellations">Cancelaciones de última hora</span></li>
+                            <li><svg class="pt-i"><use href="#i-hourglass"/></svg><span data-en="Empty slots that are never recovered">Turnos vacíos que no se recuperan</span></li>
+                            <li><svg class="pt-i"><use href="#i-message"/></svg><span data-en="Manual management by phone and WhatsApp">Gestión manual por teléfono y WhatsApp</span></li>
+                        </ul>
+                    </article>
+                </div>
+                <div class="problema-pie">
+                    <p class="banda banda--clara" data-anim="sube" style="--d:8" data-en="<strong>An hour of court time can't be stored:</strong> <span class='oliva'>like an airline seat, if it isn't sold, it's lost.</span>"><strong>Una hora de pista no se almacena:</strong> <span class="oliva">como un asiento de avión, si no se vende, se pierde.</span></p>
+                    <p class="dato" data-anim="pop" style="--d:9"><strong data-contar="84496">84.496</strong><span data-en="inhabitants (Oct. 2026)">habitantes (oct. 2026)</span></p>
+                    <p class="dato" data-anim="pop" style="--d:10"><strong data-contar="18.5" data-dec="1" data-suf=" %">18,5&nbsp;%</strong><span data-en="unemployment (Q3 2026)">paro (3T 2026)</span></p>
+                </div>
+            </div>
+            <span class="esc-num">3</span>
+        </section>
+
+        <!-- ===================== 4 · LA SOLUCIÓN ===================== -->
+        <section class="escena escena--papel" id="solucion" data-titulo="La solución" data-en-titulo="The solution">
+            <div class="esc-marco">
+                <span class="esc-pildora" data-en="The solution">La solución</span>
+                <header class="esc-cab">
+                    <img class="esc-logo" src="img/marca/logo.png" alt="CeutaPlay" width="200" height="101">
+                    <div class="esc-titulos">
+                        <h2 data-anim="sube" data-en="CeutaPlay in one sentence">CeutaPlay en una frase</h2>
+                    </div>
+                    <p class="esc-nota manuscrita" data-anim="sube" style="--d:2" data-en="No courts of our own: we win when the club wins">Sin pistas propias: ganamos cuando gana el club</p>
+                </header>
+                <div class="solucion">
+                    <div class="solucion-izq">
+                        <p class="solucion-frase" data-anim="sube" style="--d:1" data-en="CeutaPlay is a digital platform that <span class='oliva-clara'>connects athletes and facilities in Ceuta</span> to make bookings, auctions and the use of sports slots easier.">CeutaPlay es una plataforma digital que <span class="oliva-clara">conecta deportistas e instalaciones de Ceuta</span> para facilitar reservas, subastas y el aprovechamiento de turnos deportivos.</p>
+                        <ul class="funciones">
+                            <li data-anim="izq" style="--d:3"><span class="funcion-ico"><svg class="pt-i"><use href="#i-calendar-check"/></svg></span><div><strong data-en="Bookings">Reservas</strong><span data-en="Slots, prices and availability on a single screen">Turnos, precios y disponibilidad en una sola pantalla</span></div></li>
+                            <li data-anim="izq" style="--d:4"><span class="funcion-ico"><svg class="pt-i"><use href="#i-gavel"/></svg></span><div><strong data-en="Last-minute auctions">Subastas de última hora</strong><span data-en="Free slots go up for auction 12 h before">Los turnos libres salen a puja 12 h antes</span></div></li>
+                            <li data-anim="izq" style="--d:5"><span class="funcion-ico"><svg class="pt-i"><use href="#i-repeat"/></svg></span><div><strong data-en="Booking resale">Reventa de reservas</strong><span data-en="Can't make it? Your booking goes to another player">¿No puedes ir? Tu reserva pasa a otro jugador</span></div></li>
+                            <li data-anim="izq" style="--d:6"><span class="funcion-ico"><svg class="pt-i"><use href="#i-pin"/></svg></span><div><strong data-en="Sports directory">Directorio deportivo</strong><span data-en="Includes the ICD's public facilities">Incluye recursos públicos del ICD</span></div></li>
+                            <li data-anim="izq" style="--d:7"><span class="funcion-ico"><svg class="pt-i"><use href="#i-trophy"/></svg></span><div><strong data-en="Multi-sport">Multideporte</strong><span data-en="Land and sea on the same platform">Tierra y mar en una misma plataforma</span></div></li>
+                        </ul>
+                    </div>
+                    <div class="solucion-der">
+                        <img class="solucion-movil" src="img/pitch/movil.webp" alt="Móvil con la app de CeutaPlay y el botón «Reservar ahora»" data-en-alt="Phone showing the CeutaPlay app with the “Book now” button" width="900" height="1159" data-anim="movil" style="--d:2">
+                        <ul class="pildoras-deporte">
+                            <li data-anim="pop" style="--d:8" data-en="Padel">Pádel</li>
+                            <li data-anim="pop" style="--d:9" data-en="Tennis">Tenis</li>
+                            <li data-anim="pop" style="--d:10" data-en="Football">Fútbol</li>
+                            <li data-anim="pop" style="--d:11">Kayak</li>
+                            <li data-anim="pop" style="--d:12">Paddle surf</li>
+                            <li data-anim="pop" style="--d:13" data-en="Canoeing">Piragüismo</li>
+                            <li data-anim="pop" style="--d:14" data-en="Swimming">Natación</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <span class="esc-num">4</span>
+        </section>
+
+        <!-- ===================== 5 · EL PROTOTIPO ===================== -->
+        <section class="escena escena--papel" id="prototipo" data-titulo="El prototipo" data-en-titulo="The prototype">
+            <div class="esc-marco">
+                <span class="esc-pildora" data-en="The product">El producto</span>
+                <header class="esc-cab">
+                    <img class="esc-logo" src="img/marca/logo.png" alt="CeutaPlay" width="200" height="101">
+                    <div class="esc-titulos">
+                        <h2 data-anim="sube" data-en="How it works: the prototype">Así funciona: el prototipo</h2>
+                        <p class="esc-sub manuscrita" data-anim="sube" style="--d:1" data-en="A real website, sample data">Web real, datos de ejemplo</p>
+                    </div>
+                    <p class="esc-nota esc-nota--vivo" id="vivo" hidden><span class="punto-vivo" aria-hidden="true"></span><span id="vivo-texto"></span></p>
+                </header>
+                <div class="prototipo">
+                    <figure class="prototipo-web" data-anim="izq" style="--d:1">
+                        <div class="navegador">
+                            <div class="navegador-barra">
+                                <span class="navegador-luces" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <a class="navegador-url" href="index.html">jossseluuu.github.io/TrabajoCEGE</a>
+                            </div>
+                            <div class="navegador-pestanas" role="tablist" aria-label="Pantallas del prototipo" data-en-aria="Prototype screens">
+                                <button type="button" role="tab" aria-selected="true" data-captura="0" data-en="Home">Portada</button>
+                                <button type="button" role="tab" aria-selected="false" data-captura="1" data-en="Facilities">Instalaciones</button>
+                                <button type="button" role="tab" aria-selected="false" data-captura="2" data-en="Auctions">Subastas</button>
+                                <button type="button" role="tab" aria-selected="false" data-captura="3" data-en="Map">Mapa</button>
+                            </div>
+                            <div class="navegador-pantalla" id="capturas">
+                                <img class="activa" src="img/pitch/web-portada.webp" alt="Portada de CeutaPlay con el buscador por deporte" data-en-alt="CeutaPlay home page with the sport search" width="1280" height="836">
+                                <img src="img/pitch/web-instalaciones.webp" alt="Listado de instalaciones con su precio en CeutaCoins" data-en-alt="List of facilities with their price in CeutaCoins" width="1280" height="836" loading="lazy">
+                                <img src="img/pitch/web-subastas.webp" alt="Subastas de pistas en curso con sus pujas" data-en-alt="Court auctions in progress with their bids" width="1280" height="836" loading="lazy">
+                                <img src="img/pitch/web-mapa.webp" alt="Mapa de instalaciones de Ceuta" data-en-alt="Map of facilities in Ceuta" width="1280" height="836" loading="lazy">
+                                <span class="navegador-tiempo" aria-hidden="true"><span></span></span>
+                            </div>
+                        </div>
+                        <figcaption data-en="Screenshot of the CeutaPlay web prototype. Prices in test currency (CC) and illustrative data.">Captura del prototipo web de CeutaPlay. Precios en moneda de prueba (CC) y datos ilustrativos.</figcaption>
+                    </figure>
+                    <div class="prototipo-der">
+                        <ol class="pasos-web">
+                            <li data-anim="pop" style="--d:2"><span><svg class="pt-i"><use href="#i-user-plus"/></svg></span><b data-en="Sign-up">Registro</b></li>
+                            <li data-anim="pop" style="--d:3"><span><svg class="pt-i"><use href="#i-search"/></svg></span><b data-en="Search">Búsqueda</b></li>
+                            <li data-anim="pop" style="--d:4"><span><svg class="pt-i"><use href="#i-pointer"/></svg></span><b data-en="Selection">Selección</b></li>
+                            <li data-anim="pop" style="--d:5"><span><svg class="pt-i"><use href="#i-calendar-check"/></svg></span><b data-en="Booking">Reserva</b></li>
+                            <li data-anim="pop" style="--d:6" class="paso-claro"><span><svg class="pt-i"><use href="#i-card"/></svg></span><b data-en="Payment">Pago</b></li>
+                            <li data-anim="pop" style="--d:7" class="paso-claro"><span><svg class="pt-i"><use href="#i-check-circle"/></svg></span><b data-en="Confirmation">Confirmación</b></li>
+                        </ol>
+                        <div class="tarjeta tarjeta--oscura prototipo-caja" data-anim="sube" style="--d:6">
+                            <h3><svg class="pt-i"><use href="#i-monitor"/></svg><span data-en="Visible in the prototype">Visible en el prototipo</span></h3>
+                            <ul class="lista-puntos lista-puntos--2">
+                                <li data-en="Search and filter by sport">Buscador y filtro por deporte</li>
+                                <li data-en="Sign-up and log-in">Registro e inicio de sesión</li>
+                                <li><span data-vivo="instalaciones">19</span> <span data-en="sample facilities">instalaciones de ejemplo</span></li>
+                                <li data-en="Auctions and bid management">Subastas y gestión de pujas</li>
+                                <li data-en="Facilities map">Mapa de instalaciones</li>
+                                <li data-en="Booking resale">Reventa de reservas</li>
+                                <li data-en="Management panel for clubs">Panel de gestión para clubes</li>
+                            </ul>
+                        </div>
+                        <div class="tarjeta tarjeta--clara prototipo-caja" data-anim="sube" style="--d:8">
+                            <h3><svg class="pt-i"><use href="#i-rocket"/></svg><span data-en="Next integrations (MVP)">Próximas integraciones (MVP)</span></h3>
+                            <ul class="lista-puntos lista-puntos--2">
+                                <li data-en="Real payment with Stripe Connect">Pago real con Stripe Connect</li>
+                                <li data-en="Push notifications">Notificaciones push</li>
+                                <li data-en="Live bidding (WebSockets)">Pujas en directo (WebSockets)</li>
+                            </ul>
+                        </div>
+                        <a class="pt-cta" href="index.html" data-anim="sube" style="--d:10"><span data-en="Open the website">Abrir la web</span><svg class="pt-i"><use href="#i-external"/></svg></a>
+                    </div>
+                </div>
+            </div>
+            <span class="esc-num">5</span>
+        </section>
+
+        <!-- ===================== 6 · SUBASTAS ===================== -->
+        <section class="escena escena--papel" id="subastas" data-titulo="Subastas" data-en-titulo="Auctions">
+            <div class="esc-marco">
+                <span class="esc-pildora" data-en="What sets us apart">Nuestro diferencial</span>
+                <header class="esc-cab">
+                    <img class="esc-logo" src="img/marca/logo.png" alt="CeutaPlay" width="200" height="101">
+                    <div class="esc-titulos">
+                        <h2 data-anim="sube" data-en="Auctions: from empty slot to income">Subastas: del hueco vacío al ingreso</h2>
+                    </div>
+                    <p class="esc-nota manuscrita" data-anim="sube" style="--d:2" data-en="The player saves, the club earns">El jugador ahorra, el club ingresa</p>
+                </header>
+                <ol class="flujo">
+                    <li data-anim="pop" style="--d:2"><span class="flujo-n">1</span><span class="flujo-ico"><svg class="pt-i"><use href="#i-clock"/></svg></span><b data-en="Free slot">Turno libre</b><span data-en="A court is still unbooked">Una pista sigue sin reservar</span></li>
+                    <li data-anim="pop" style="--d:4" class="flujo--oliva"><span class="flujo-n">2</span><span class="flujo-ico"><svg class="pt-i"><use href="#i-timer"/></svg></span><b data-en="12 h before">12 h antes</b><span data-en="It goes up for auction automatically">Sale a subasta de forma automática</span></li>
+                    <li data-anim="pop" style="--d:6"><span class="flujo-n">3</span><span class="flujo-ico"><svg class="pt-i"><use href="#i-badge-percent"/></svg></span><b data-en="Starts at 50%">Salida al 50&nbsp;%</b><span data-en="Starting price: half the usual rate">Precio inicial: mitad de la tarifa habitual</span></li>
+                    <li data-anim="pop" style="--d:8" class="flujo--oliva"><span class="flujo-n">4</span><span class="flujo-ico"><svg class="pt-i"><use href="#i-gavel"/></svg></span><b data-en="Bids">Pujas</b><span data-en="Users bid from the website">Los usuarios pujan desde la web</span></li>
+                    <li data-anim="pop" style="--d:10"><span class="flujo-n">5</span><span class="flujo-ico"><svg class="pt-i"><use href="#i-trophy"/></svg></span><b data-en="Award">Adjudicación</b><span data-en="The best bid wins the slot">La mejor puja se queda el turno</span></li>
+                    <li data-anim="pop" style="--d:12" class="flujo--oliva"><span class="flujo-n">6</span><span class="flujo-ico"><svg class="pt-i"><use href="#i-dollar"/></svg></span><b data-en="Settlement">Liquidación</b><span data-en="The club gets paid; CeutaPlay, its commission">El club cobra; CeutaPlay, su comisión</span></li>
+                </ol>
+                <div class="subasta-acciones" data-anim="sube" style="--d:13">
+                    <button type="button" class="pt-cta pt-cta--grande" id="abrir-simulador"><svg class="pt-i"><use href="#i-play"/></svg><span data-en="Try it: bid in an auction">Pruébalo: puja en una subasta</span></button>
+                </div>
+                <div class="banda banda--oscura reventa" data-anim="sube" style="--d:14">
+                    <h3><svg class="pt-i"><use href="#i-repeat"/></svg><span data-en="Second flow: booking resale">Segundo flujo: reventa de reservas</span></h3>
+                    <ol>
+                        <li><svg class="pt-i"><use href="#i-calendar-x"/></svg><span data-en="You can't make your booking">No puedes ir a tu reserva</span></li>
+                        <li><svg class="pt-i"><use href="#i-gavel"/></svg><span data-en="You put it up for auction">La subes a subasta</span></li>
+                        <li><svg class="pt-i"><use href="#i-user-check"/></svg><span data-en="The booking goes to the winner">La reserva pasa al ganador</span></li>
+                        <li><svg class="pt-i"><use href="#i-wallet"/></svg><span data-en="You get the money, minus a small commission">Recibes el dinero, menos una pequeña comisión</span></li>
+                    </ol>
+                </div>
+            </div>
+            <span class="esc-num">6</span>
+        </section>
+
+        <!-- ===================== 7 · TECNOLOGÍA ===================== -->
+        <section class="escena escena--papel" id="tecnologia" data-titulo="Tecnología" data-en-titulo="Technology">
+            <div class="esc-marco">
+                <span class="esc-pildora" data-en="Technology">Tecnología</span>
+                <header class="esc-cab">
+                    <img class="esc-logo" src="img/marca/logo.png" alt="CeutaPlay" width="200" height="101">
+                    <div class="esc-titulos">
+                        <h2 data-anim="sube" data-en="How it works inside">Cómo funciona por dentro</h2>
+                        <p class="esc-sub manuscrita" data-anim="sube" style="--d:1" data-en="Planned production architecture">Arquitectura de producción prevista</p>
+                    </div>
+                </header>
+                <div class="arquitectura">
+                    <svg class="arq-lineas" viewBox="0 0 1290 490" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M272 135 L 362 205" pathLength="1"/>
+                        <path d="M272 355 L 362 285" pathLength="1"/>
+                        <path d="M640 205 L 698 120" pathLength="1"/>
+                        <path d="M640 285 L 698 355" pathLength="1"/>
+                        <path d="M832 165 L 832 300" pathLength="1"/>
+                        <path d="M968 110 L 1022 110" pathLength="1"/>
+                        <path d="M968 140 L 1022 340" pathLength="1"/>
+                    </svg>
+                    <div class="arq-nube" data-anim="aparece" style="--d:1"><svg class="pt-i"><use href="#i-cloud"/></svg><span data-en="Cloud infrastructure · backups · monitoring">Infraestructura cloud · copias de seguridad · monitorización</span></div>
+                    <div class="arq-caja arq-usuarios" data-anim="izq" style="--d:2"><svg class="pt-i"><use href="#i-smartphone"/></svg><div><b data-en="Users">Usuarios</b><span data-en="Athletes from phone or computer">Deportistas desde móvil u ordenador</span></div></div>
+                    <div class="arq-caja arq-instalaciones" data-anim="izq" style="--d:3"><svg class="pt-i"><use href="#i-store"/></svg><div><b data-en="Facilities">Instalaciones</b><span data-en="Panel for slots, prices and auctions">Panel para turnos, precios y subastas</span></div></div>
+                    <div class="arq-caja arq-pwa" data-anim="pop" style="--d:5"><svg class="pt-i"><use href="#i-window"/></svg><div><b>PWA · Frontend</b><span data-en="A single codebase, no app stores">Una sola base de código, sin tiendas de apps</span></div></div>
+                    <div class="arq-caja arq-api" data-anim="der" style="--d:7"><svg class="pt-i"><use href="#i-server"/></svg><div><b>Backend / API</b><span data-en="Validates every booking and every bid on the server">Valida cada reserva y cada puja en servidor</span></div></div>
+                    <div class="arq-caja arq-ws" data-anim="der" style="--d:8"><svg class="pt-i"><use href="#i-radio"/></svg><div><b>WebSockets</b><span data-en="Live price and bids, without reloading">Precio y pujas en directo, sin recargar</span></div></div>
+                    <div class="arq-caja arq-bd" data-anim="der" style="--d:10"><svg class="pt-i"><use href="#i-database"/></svg><div><b data-en="Database">Base de datos</b><span data-en="Users, slots, bookings and bids">Usuarios, turnos, reservas y pujas</span></div></div>
+                    <div class="arq-caja arq-stripe" data-anim="der" style="--d:11"><svg class="pt-i"><use href="#i-card"/></svg><div><b>Stripe Connect</b><span data-en="Single payment, commission and settlement · 3D Secure 2">Cobro único, comisión y liquidación · 3D Secure 2</span></div></div>
+                </div>
+                <div class="dos-bandas">
+                    <p class="banda banda--clara" data-anim="sube" style="--d:12" data-en="<strong>Current prototype:</strong> responsive static website with search, map, sign-up, auctions and resale on sample data."><strong>Prototipo actual:</strong> web estática responsive con buscador, mapa, registro, subastas y reventa sobre datos de ejemplo.</p>
+                    <p class="banda banda--oscura" data-anim="sube" style="--d:13" data-en="<strong>Production:</strong> own backend, cloud database, WebSockets and payments with Stripe Connect. In-house development."><strong>Producción:</strong> backend propio, base de datos en la nube, WebSockets y pagos con Stripe Connect. Desarrollo interno.</p>
+                </div>
+            </div>
+            <span class="esc-num">7</span>
+        </section>
+
+        <!-- ===================== 8 · SEGURIDAD ===================== -->
+        <section class="escena escena--papel" id="seguridad" data-titulo="Seguridad" data-en-titulo="Security">
+            <div class="esc-marco">
+                <span class="esc-pildora" data-en="Technology">Tecnología</span>
+                <header class="esc-cab">
+                    <img class="esc-logo" src="img/marca/logo.png" alt="CeutaPlay" width="200" height="101">
+                    <div class="esc-titulos">
+                        <h2 data-anim="sube" data-en="Security and scalability">Seguridad y escalabilidad</h2>
+                        <p class="esc-sub manuscrita" data-anim="sube" style="--d:1" data-en="Technical risks from our matrix (scale 1-25)">Riesgos técnicos de nuestra matriz (escala 1-25)</p>
+                    </div>
+                </header>
+                <div class="riesgos">
+                    <article class="tarjeta tarjeta--clara riesgo" data-anim="sube" style="--d:2"><span class="riesgo-nivel riesgo-nivel--alto" data-en="Risk 12 · High">Riesgo 12 · Alto</span><h3><svg class="pt-i"><use href="#i-user-x"/></svg><span data-en="Identity theft">Suplantación de identidad</span></h3><p data-en="Additional verification and attempt limits">Verificación adicional y límite de intentos</p><span class="riesgo-medidor" style="--n:12" aria-hidden="true"><i></i></span></article>
+                    <article class="tarjeta tarjeta--clara riesgo" data-anim="sube" style="--d:3"><span class="riesgo-nivel riesgo-nivel--alto" data-en="Risk 12 · High">Riesgo 12 · Alto</span><h3><svg class="pt-i"><use href="#i-zap-off"/></svg><span data-en="Outage during an auction">Caída en plena subasta</span></h3><p data-en="Monitoring, reconnection and rules: pause, validate or cancel">Monitorización, reconexión y reglas: pausar, validar o cancelar</p><span class="riesgo-medidor" style="--n:12" aria-hidden="true"><i></i></span></article>
+                    <article class="tarjeta tarjeta--clara riesgo" data-anim="sube" style="--d:4"><span class="riesgo-nivel riesgo-nivel--alto" data-en="Risk 10 · High">Riesgo 10 · Alto</span><h3><svg class="pt-i"><use href="#i-shield"/></svg><span data-en="Data breach">Brecha de datos</span></h3><p data-en="Privacy by design, HTTPS and a 72-hour notification protocol">Protección desde el diseño, HTTPS y protocolo de aviso en 72 h</p><span class="riesgo-medidor" style="--n:10" aria-hidden="true"><i></i></span></article>
+                    <article class="tarjeta tarjeta--clara riesgo" data-anim="sube" style="--d:5"><span class="riesgo-nivel riesgo-nivel--alto" data-en="Risk 10 · High">Riesgo 10 · Alto</span><h3><svg class="pt-i"><use href="#i-lock"/></svg><span data-en="Access control">Control de accesos</span></h3><p data-en="Least privilege with four distinct profiles">Mínimo privilegio con cuatro perfiles diferenciados</p><span class="riesgo-medidor" style="--n:10" aria-hidden="true"><i></i></span></article>
+                    <article class="tarjeta tarjeta--clara riesgo" data-anim="sube" style="--d:6"><span class="riesgo-nivel riesgo-nivel--medio" data-en="Risk 8 · Medium">Riesgo 8 · Medio</span><h3><svg class="pt-i"><use href="#i-copy-x"/></svg><span data-en="Double bookings">Dobles reservas</span></h3><p data-en="Server-side validation and temporary slot locking">Validación en servidor y bloqueo temporal del turno</p><span class="riesgo-medidor" style="--n:8" aria-hidden="true"><i></i></span></article>
+                    <article class="tarjeta tarjeta--clara riesgo" data-anim="sube" style="--d:7"><span class="riesgo-nivel riesgo-nivel--medio" data-en="Risk 9 · Medium">Riesgo 9 · Medio</span><h3><svg class="pt-i"><use href="#i-card"/></svg><span data-en="Payment fraud">Fraude en pagos</span></h3><p data-en="Regulated gateway with strong authentication (3D Secure 2)">Pasarela regulada con autenticación reforzada (3D Secure 2)</p><span class="riesgo-medidor" style="--n:9" aria-hidden="true"><i></i></span></article>
+                </div>
+                <div class="banda banda--oscura escalar" data-anim="sube" style="--d:8">
+                    <h3 data-en="Progressive<br>scalability">Escalabilidad<br>progresiva</h3>
+                    <ol class="escalar-pasos">
+                        <li><svg class="pt-i"><use href="#i-trophy"/></svg><span data-en="More<br>sports">Más<br>deportes</span></li>
+                        <li><svg class="pt-i"><use href="#i-building"/></svg><span data-en="More<br>facilities">Más<br>instalaciones</span></li>
+                        <li><svg class="pt-i"><use href="#i-grid"/></svg><span data-en="SaaS for<br>clubs">SaaS para<br>clubes</span></li>
+                        <li><svg class="pt-i"><use href="#i-map"/></svg><span data-en="Other markets: Melilla and Campo de Gibraltar">Otras plazas: Melilla y Campo de Gibraltar</span></li>
+                    </ol>
+                </div>
+                <ul class="chips" data-anim="sube" style="--d:10">
+                    <li data-en="GDPR and LOPDGDD">RGPD y LOPDGDD</li>
+                    <li data-en="Regular backups">Copias de seguridad periódicas</li>
+                    <li data-en="Operations log">Registro de operaciones</li>
+                    <li data-en="Target availability &gt; 99%">Disponibilidad objetivo &gt; 99&nbsp;%</li>
+                </ul>
+            </div>
+            <span class="esc-num">8</span>
+        </section>
+
+        <!-- ===================== 9 · PESTEL ===================== -->
+        <section class="escena escena--papel" id="pestel" data-titulo="PESTEL" data-en-titulo="PESTEL">
+            <div class="esc-marco">
+                <span class="esc-pildora" data-en="PESTEL analysis">Análisis PESTEL</span>
+                <header class="esc-cab">
+                    <img class="esc-logo" src="img/marca/logo.png" alt="CeutaPlay" width="200" height="101">
+                    <div class="esc-titulos">
+                        <h2 data-anim="sube" data-en="Why now and why Ceuta">Por qué ahora y por qué Ceuta</h2>
+                        <p class="esc-sub manuscrita" data-anim="sube" style="--d:1" data-en="Price, permission and wind">Precio, permiso y viento</p>
+                    </div>
+                </header>
+                <div class="rejilla-3">
+                    <article class="tarjeta tarjeta--oscura factor" data-anim="carta" style="--d:2"><h3><span class="letra">P</span><span data-en="Political">Político</span><svg class="pt-i"><use href="#i-landmark"/></svg></h3><ul class="lista-puntos"><li data-en="Ceuta's REF: tax incentives">REF de Ceuta: incentivos fiscales</li><li data-en="PROCESA grants">Ayudas de PROCESA</li><li data-en="ICD: only with express authorisation">ICD: solo con autorización expresa</li></ul></article>
+                    <article class="tarjeta tarjeta--clara factor" data-anim="carta" style="--d:3"><h3><span class="letra">E</span><span data-en="Economic">Económico</span><svg class="pt-i"><use href="#i-euro"/></svg></h3><ul class="lista-puntos"><li data-en="84,496 inhabitants · 18.5% unemployment">84.496 habitantes · paro 18,5&nbsp;%</li><li data-en="IPSI instead of VAT">IPSI en lugar de IVA</li><li data-en="Gateway: 1.5% + €0.25 per charge">Pasarela: 1,5&nbsp;% + 0,25&nbsp;€ por cobro</li></ul></article>
+                    <article class="tarjeta tarjeta--clara factor" data-anim="carta" style="--d:4"><h3><span class="letra">S</span><span data-en="Sociocultural">Sociocultural</span><svg class="pt-i"><use href="#i-users"/></svg></h3><ul class="lista-puntos"><li data-en="Young, digital population">Población joven y digital</li><li data-en="Informal management via WhatsApp">Gestión informal por WhatsApp</li><li data-en="Demand for social impact">Demanda de impacto social</li></ul></article>
+                    <article class="tarjeta tarjeta--oscura factor" data-anim="carta" style="--d:5"><h3><span class="letra">T</span><span data-en="Technological">Tecnológico</span><svg class="pt-i"><use href="#i-cpu"/></svg></h3><ul class="lista-puntos"><li data-en="Real-time bookings and payments">Reservas y pagos en tiempo real</li><li data-en="Playtomic already operates in padel">Playtomic ya opera en pádel</li><li data-en="Cybersecurity and availability">Ciberseguridad y disponibilidad</li></ul></article>
+                    <article class="tarjeta tarjeta--oscura factor" data-anim="carta" style="--d:6"><h3><span class="letra">E</span><span data-en="Ecological">Ecológico</span><svg class="pt-i"><use href="#i-wind"/></svg></h3><ul class="lista-puntos"><li data-en="Levante and poniente winds">Levante y poniente</li><li data-en="Changing sea conditions">Estado del mar cambiante</li><li data-en="Better use of existing facilities">Mejor uso de instalaciones existentes</li></ul></article>
+                    <article class="tarjeta tarjeta--clara factor" data-anim="carta" style="--d:7"><h3><span class="letra">L</span><span data-en="Legal">Legal</span><svg class="pt-i"><use href="#i-scale"/></svg></h3><ul class="lista-puntos"><li data-en="GDPR and LOPDGDD">RGPD y LOPDGDD</li><li data-en="LSSI-CE and consumer law">LSSI-CE y normativa de consumo</li><li data-en="Each manager's permission">Permiso de cada gestor</li></ul></article>
+                </div>
+                <p class="banda banda--clara banda--centro" data-anim="sube" style="--d:9" data-en="<strong>The technology and the demand exist. What Ceuta lacks is someone to bring it all together.</strong>"><strong>La tecnología y la demanda existen. Lo que falta en Ceuta es quien lo junte todo.</strong></p>
+            </div>
+            <span class="esc-num">9</span>
+        </section>
+
+        <!-- ===================== 10 · COMPETENCIA ===================== -->
+        <section class="escena escena--papel" id="competencia" data-titulo="Competencia" data-en-titulo="Competition">
+            <div class="esc-marco">
+                <span class="esc-pildora" data-en="Competition and Porter">Competencia y Porter</span>
+                <header class="esc-cab">
+                    <img class="esc-logo" src="img/marca/logo.png" alt="CeutaPlay" width="200" height="101">
+                    <div class="esc-titulos">
+                        <h2 data-anim="sube" data-en="The battle is for the clubs">La batalla es por los clubes</h2>
+                    </div>
+                </header>
+                <div class="competencia">
+                    <div class="tabla-envoltorio" data-anim="izq" style="--d:1">
+                        <table class="tabla-comp">
+                            <thead><tr><th scope="col"><span class="sr-only" data-en="Feature">Característica</span></th><th scope="col" class="nosotros">CeutaPlay</th><th scope="col">Playtomic</th><th scope="col" data-en="WhatsApp /<br>phone">WhatsApp /<br>teléfono</th><th scope="col" data-en="ICD portal">Portal ICD</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row" data-en="Multi-sport (land and sea)">Multideporte (tierra y mar)</th><td class="nosotros si" data-en="Yes">Sí</td><td data-en="Racket<br>only">Solo<br>raqueta</td><td data-en="Partial">Parcial</td><td data-en="Public only">Solo públicas</td></tr>
+                                <tr><th scope="row" data-en="Last-minute auctions">Subastas de última hora</th><td class="nosotros si" data-en="Yes">Sí</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+                                <tr><th scope="row" data-en="Booking resale">Reventa de reservas</th><td class="nosotros si" data-en="Yes">Sí</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+                                <tr><th scope="row" data-en="Wind and sea alerts">Alertas de viento y mar</th><td class="nosotros si" data-en="Yes">Sí</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+                                <tr><th scope="row" data-en="Integrated public directory">Directorio público integrado</th><td class="nosotros" data-en="Yes (ICD)">Sí (ICD)</td><td class="no">No</td><td class="no">No</td><td data-en="Municipal<br>only">Solo<br>municipal</td></tr>
+                                <tr><th scope="row" data-en="Fixed cost for the club">Coste fijo para el club</th><td class="nosotros">0&nbsp;€</td><td data-en="Depends on plan">Según plan</td><td data-en="€0 (time cost)">0&nbsp;€ (coste de tiempo)</td><td data-en="N/A">No aplica</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="tarjeta tarjeta--oscura porter" data-anim="der" style="--d:3">
+                        <h3 data-en="Porter's five forces">Cinco fuerzas de Porter</h3>
+                        <ul>
+                            <li style="--n:2"><b data-en="Rivalry">Rivalidad</b><em data-en="Medium-low">Media-baja</em><span class="porter-barra" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
+                            <li style="--n:3"><b data-en="New entrants">Nuevos entrantes</b><em data-en="Medium">Media</em><span class="porter-barra" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
+                            <li style="--n:4" class="porter--alto"><b data-en="Customers">Clientes</b><em data-en="Medium-high">Media-alta</em><span class="porter-barra" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
+                            <li style="--n:5" class="porter--alto"><b data-en="Substitutes">Sustitutivos</b><em data-en="High">Alta</em><span class="porter-barra" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
+                            <li style="--n:5" class="porter--alto"><b data-en="Suppliers (clubs)">Proveedores (clubes)</b><em data-en="High">Alta</em><span class="porter-barra" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="banda banda--clara banda--icono" data-anim="sube" style="--d:6"><svg class="pt-i pt-i--grande"><use href="#i-handshake"/></svg><span data-en="<strong>Our answer:</strong> free sign-up, 45-minute in-person training and data showing that an empty slot —which earns zero today— turns into money."><strong>Nuestra respuesta:</strong> alta gratuita, formación presencial de 45 minutos y datos que muestran que un hueco vacío —que hoy ingresa cero— se convierte en dinero.</span></p>
+                <p class="esc-final manuscrita" data-anim="sube" style="--d:8" data-en="First we win over the clubs. Then we fill the courts.">Primero convencemos a los clubes. Después llenamos las pistas.</p>
+            </div>
+            <span class="esc-num">10</span>
+        </section>
+
+        <!-- ===================== 11 · DAFO ===================== -->
+        <section class="escena escena--papel" id="dafo" data-titulo="DAFO" data-en-titulo="SWOT">
+            <div class="esc-marco">
+                <span class="esc-pildora" data-en="SWOT analysis">Análisis DAFO</span>
+                <header class="esc-cab">
+                    <img class="esc-logo" src="img/marca/logo.png" alt="CeutaPlay" width="200" height="101">
+                    <div class="esc-titulos">
+                        <h2 data-anim="sube" data-en="SWOT: from snapshot to strategy">DAFO: de la foto a la estrategia</h2>
+                    </div>
+                </header>
+                <div class="dafo">
+                    <article class="tarjeta tarjeta--oscura cuadrante" data-anim="carta" style="--d:2"><h3><span class="letra" data-en="S">F</span><span class="manuscrita" data-en="Strengths">Fortalezas</span><svg class="pt-i"><use href="#i-zap"/></svg></h3><ul class="lista-puntos"><li data-en="Multidisciplinary team">Equipo multidisciplinar</li><li data-en="In-house technology development">Desarrollo tecnológico propio</li><li data-en="Knowledge of the local area">Conocimiento del entorno</li><li data-en="Multi-sport model">Modelo multideporte</li></ul></article>
+                    <article class="tarjeta tarjeta--clara cuadrante" data-anim="carta" style="--d:3"><h3><span class="letra" data-en="W">D</span><span class="manuscrita" data-en="Weaknesses">Debilidades</span><svg class="pt-i"><use href="#i-alert"/></svg></h3><ul class="lista-puntos"><li data-en="New brand">Marca nueva</li><li data-en="Dependence on partner facilities">Dependencia de instalaciones colaboradoras</li><li data-en="Limited local market">Mercado local limitado</li><li data-en="Limited initial resources">Recursos iniciales reducidos</li></ul></article>
+                    <article class="tarjeta tarjeta--clara cuadrante" data-anim="carta" style="--d:4"><h3><span class="letra">O</span><span class="manuscrita" data-en="Opportunities">Oportunidades</span><svg class="pt-i"><use href="#i-trending"/></svg></h3><ul class="lista-puntos"><li data-en="Digitalisation of clubs">Digitalización de clubes</li><li data-en="Recovering empty slots">Recuperación de turnos vacíos</li><li data-en="Institutional alliances">Alianzas institucionales</li><li data-en="Future expansion">Expansión futura</li></ul></article>
+                    <article class="tarjeta tarjeta--oscura cuadrante" data-anim="carta" style="--d:5"><h3><span class="letra" data-en="T">A</span><span class="manuscrita" data-en="Threats">Amenazas</span><svg class="pt-i"><use href="#i-storm"/></svg></h3><ul class="lista-puntos"><li data-en="Competing platforms">Plataformas competidoras</li><li data-en="Traditional channels">Canales tradicionales</li><li data-en="Weather conditions">Condiciones meteorológicas</li><li data-en="Low initial adoption">Baja adopción inicial</li></ul></article>
+                    <aside class="tarjeta tarjeta--oscura conclusion" data-anim="der" style="--d:7">
+                        <h3 data-en="Strategic conclusion">Conclusión estratégica</h3>
+                        <dl>
+                            <dt data-en="S → W">F → D</dt><dd data-en="The tech team digitalises clubs for free to reduce dependence.">El equipo técnico digitaliza gratis a los clubes para reducir la dependencia.</dd>
+                            <dt data-en="O → T">O → A</dt><dd data-en="The auction offers what a WhatsApp group can't.">La subasta ofrece lo que un grupo de WhatsApp no puede.</dd>
+                            <dt data-en="S → T">F → A</dt><dd data-en="Multi-sport and a local touch: hard for a national app to copy.">Multideporte y trato local: difícil de replicar para una app nacional.</dd>
+                        </dl>
+                    </aside>
+                </div>
+                <p class="esc-final manuscrita" data-anim="sube" style="--d:9" data-en="More than a diagnosis, it's our action plan.">Más que un diagnóstico, es nuestro plan de acción.</p>
+            </div>
+            <span class="esc-num">11</span>
+        </section>
+
+        <!-- ===================== 12 · MODELO DE NEGOCIO ===================== -->
+        <section class="escena escena--papel" id="modelo" data-titulo="Modelo de negocio" data-en-titulo="Business model">
+            <div class="esc-marco">
+                <span class="esc-pildora" data-en="Market and model">Mercado y modelo</span>
+                <header class="esc-cab">
+                    <img class="esc-logo" src="img/marca/logo.png" alt="CeutaPlay" width="200" height="101">
+                    <div class="esc-titulos">
+                        <h2 data-anim="sube" data-en="Customers and business model">Clientes y modelo de negocio</h2>
+                        <p class="esc-sub manuscrita" data-anim="sube" style="--d:1" data-en="B2C and B2B marketplace, with no facilities of our own">Marketplace B2C y B2B, sin instalaciones propias</p>
+                    </div>
+                </header>
+                <div class="modelo">
+                    <article class="tarjeta tarjeta--clara segmento" data-anim="sube" style="--d:2"><span class="etiqueta">B2C</span><h3><svg class="pt-i pt-i--grande"><use href="#i-user"/></svg><span data-en="Athletes">Deportistas</span></h3><ul class="lista-puntos"><li data-en="Price-sensitive young people and students: auctions and off-peak hours">Jóvenes y universitarios sensibles al precio: subastas y horas valle</li><li data-en="Adults with a stable income: speed and convenience">Adultos con renta estable: rapidez y comodidad</li></ul></article>
+                    <article class="tarjeta tarjeta--clara segmento" data-anim="sube" style="--d:3"><span class="etiqueta">B2B</span><h3><svg class="pt-i pt-i--grande"><use href="#i-building"/></svg><span data-en="Facilities">Instalaciones</span></h3><ul class="lista-puntos"><li data-en="Clubs and rental courts">Clubes y pistas de alquiler</li><li data-en="Riding centres and nautical schools">Centros hípicos y escuelas náuticas</li><li data-en="Future customers of the SaaS module">Futuros clientes del módulo SaaS</li></ul></article>
+                    <article class="tarjeta tarjeta--clara segmento" data-anim="sube" style="--d:4"><span class="etiqueta" data-en="Social">Social</span><h3><svg class="pt-i pt-i--grande"><use href="#i-heart-hand"/></svg><span data-en="Organisations">Entidades</span></h3><ul class="lista-puntos"><li data-en="Accredited associations">Asociaciones acreditadas</li><li data-en="Women's and school sport">Deporte femenino y escolar</li><li data-en="Beneficiaries of the Solidarity Court">Beneficiarias de la Pista Solidaria</li></ul></article>
+                    <aside class="tarjeta tarjeta--oscura ingresos" data-anim="der" style="--d:5">
+                        <h3 data-en="Revenue streams">Fuentes de ingresos</h3>
+                        <ul>
+                            <li><svg class="pt-i"><use href="#i-calendar-check"/></svg><div><b data-en="Booking commission">Comisión por reserva</b><span data-en="On every confirmed ordinary booking">Sobre cada reserva ordinaria confirmada</span></div><em data-en="Phase 1">Fase 1</em></li>
+                            <li><svg class="pt-i"><use href="#i-gavel"/></svg><div><b data-en="Auction and resale commission">Comisión por subasta y reventa</b><span data-en="On the awarded amount">Sobre el importe adjudicado</span></div><em data-en="Phase 1">Fase 1</em></li>
+                            <li><svg class="pt-i"><use href="#i-grid"/></svg><div><b data-en="SaaS subscription">Suscripción SaaS</b><span data-en="Management software for clubs">Software de gestión para clubes</span></div><em data-en="Phase 2">Fase 2</em></li>
+                        </ul>
+                    </aside>
+                    <p class="banda banda--clara banda--icono modelo-gratis" data-anim="sube" style="--d:6"><svg class="pt-i pt-i--grande"><use href="#i-gift"/></svg><span data-en="Sign-up, search and directory <strong>free for athletes</strong>. Joining <strong>with no fixed fee</strong> for facilities: if we don't earn, we don't charge.">Registro, consulta y directorio <strong>gratis para el deportista</strong>. Adhesión <strong>sin cuota fija</strong> para la instalación: si no ganamos, no cobramos.</span></p>
+                </div>
+                <div class="kpis" data-anim="sube" style="--d:8">
+                    <b data-en="Key KPIs">KPI clave</b>
+                    <span><svg class="pt-i"><use href="#i-building"/></svg><span data-en="Active clubs">Clubes activos</span></span>
+                    <span><svg class="pt-i"><use href="#i-calendar-check"/></svg><span data-en="Bookings per month">Reservas al mes</span></span>
+                    <span><svg class="pt-i"><use href="#i-percent"/></svg><span data-en="% of cancelled slots filled">% de huecos cancelados ocupados</span></span>
+                    <span><svg class="pt-i"><use href="#i-activity"/></svg><span data-en="Availability &gt; 99%">Disponibilidad &gt; 99&nbsp;%</span></span>
+                </div>
+                <p class="esc-final manuscrita" data-anim="sube" style="--d:9" data-en="We only win when the club wins.">Ganamos solo cuando el club gana.</p>
+            </div>
+            <span class="esc-num">12</span>
+        </section>
+
+        <!-- ===================== 13 · MARKETING ===================== -->
+        <section class="escena escena--papel" id="marketing" data-titulo="Marketing" data-en-titulo="Marketing">
+            <div class="esc-marco">
+                <span class="esc-pildora" data-en="Commercial strategy">Estrategia comercial</span>
+                <header class="esc-cab">
+                    <img class="esc-logo" src="img/marca/logo.png" alt="CeutaPlay" width="200" height="101">
+                    <div class="esc-titulos">
+                        <h2 data-anim="sube" data-en="Marketing and operations plan">Plan de marketing y operaciones</h2>
+                    </div>
+                </header>
+                <div class="rejilla-4">
+                    <article class="tarjeta tarjeta--oscura p4" data-anim="carta" style="--d:2"><h3><span class="manuscrita" data-en="Product">Producto</span><svg class="pt-i"><use href="#i-package"/></svg></h3><hr><ul class="lista-puntos"><li data-en="Multi-sport marketplace">Marketplace multideporte</li><li data-en="Bookings, auctions and resale">Reservas, subastas y reventa</li><li data-en="Directory with the ICD">Directorio con el ICD</li></ul></article>
+                    <article class="tarjeta tarjeta--clara p4" data-anim="carta" style="--d:3"><h3><span class="manuscrita" data-en="Price">Precio</span><svg class="pt-i"><use href="#i-tag"/></svg></h3><hr><ul class="lista-puntos"><li data-en="Free sign-up">Registro gratuito</li><li data-en="Commission per transaction">Comisión por operación</li><li data-en="SaaS in phase 2">SaaS en fase 2</li></ul></article>
+                    <article class="tarjeta tarjeta--oscura p4" data-anim="carta" style="--d:4"><h3><span class="manuscrita" data-en="Distribution">Distribución</span><svg class="pt-i"><use href="#i-smartphone"/></svg></h3><hr><ul class="lista-puntos"><li data-en="Progressive web app (PWA)">Web progresiva (PWA)</li><li data-en="Phone and computer">Móvil y ordenador</li><li data-en="No app stores">Sin tiendas de apps</li></ul></article>
+                    <article class="tarjeta tarjeta--clara p4" data-anim="carta" style="--d:5"><h3><span class="manuscrita" data-en="Promotion">Promoción</span><svg class="pt-i"><use href="#i-megaphone"/></svg></h3><hr><ul class="lista-puntos"><li data-en="Sales visits to clubs">Visitas comerciales a clubes</li><li data-en="Social media and QR codes">Redes sociales y QR</li><li data-en="Partnerships and local campaigns">Colaboraciones y campañas locales</li></ul></article>
+                </div>
+                <ol class="banda banda--clara operaciones">
+                    <li data-anim="sube" style="--d:7"><svg class="pt-i pt-i--grande"><use href="#i-handshake"/></svg><div><b data-en="1. Win facilities">1. Captar instalaciones</b><span data-en="Visit, simulation of lost income and free 45-min training">Visita, simulación de ingresos perdidos y formación gratuita de 45 min</span></div></li>
+                    <li data-anim="sube" style="--d:8"><svg class="pt-i pt-i--grande"><use href="#i-calendar-check"/></svg><div><b data-en="2. Publish the offer">2. Publicar oferta</b><span data-en="The club authorises schedules, prices and slots">El club autoriza horarios, precios y turnos</span></div></li>
+                    <li data-anim="sube" style="--d:9"><svg class="pt-i pt-i--grande"><use href="#i-users"/></svg><div><b data-en="3. Attract users">3. Atraer usuarios</b><span data-en="Geotargeted social media, QR codes at receptions and a welcome balance">Redes geolocalizadas, QR en recepciones y saldo de bienvenida</span></div></li>
+                    <li data-anim="sube" style="--d:10"><svg class="pt-i pt-i--grande"><use href="#i-repeat"/></svg><div><b data-en="4. Build loyalty">4. Fidelizar</b><span data-en="Ratings, challenges and fast support">Valoraciones, retos y atención rápida</span></div></li>
+                </ol>
+                <p class="esc-final manuscrita" data-anim="sube" style="--d:11" data-en="Clubs first. Then, users.">Primero los clubes. Después, los usuarios.</p>
+            </div>
+            <span class="esc-num">13</span>
+        </section>
+
+        <!-- ===================== 14 · VIABILIDAD ===================== -->
+        <section class="escena escena--papel" id="viabilidad" data-titulo="Viabilidad" data-en-titulo="Viability">
+            <div class="esc-marco">
+                <span class="esc-pildora" data-en="Financial plan">Plan económico-financiero</span>
+                <header class="esc-cab">
+                    <img class="esc-logo" src="img/marca/logo.png" alt="CeutaPlay" width="200" height="101">
+                    <div class="esc-titulos">
+                        <h2 data-anim="sube" data-en="Economic viability">Viabilidad económica</h2>
+                        <p class="esc-sub manuscrita" data-anim="sube" style="--d:1" data-en="2027-2030 forecast">Previsión 2027-2030</p>
+                    </div>
+                </header>
+                <div class="viabilidad">
+                    <div class="via-izq">
+                        <div class="via-financiacion">
+                            <p class="cifra cifra--oscura" data-anim="pop" style="--d:2"><strong data-contar="23000" data-suf=" €">23.000&nbsp;€</strong><span data-en="Initial investment<br>MVP €20,000 + equipment">Inversión inicial<br>MVP 20.000&nbsp;€ + equipos</span></p>
+                            <p class="cifra" data-anim="pop" style="--d:3"><strong data-contar="12000" data-suf=" €">12.000&nbsp;€</strong><span data-en="Equity<br>4 partners × €3,000">Capital propio<br>4 socios × 3.000&nbsp;€</span></p>
+                            <p class="cifra" data-anim="pop" style="--d:4"><strong data-contar="11000" data-suf=" €">11.000&nbsp;€</strong><span data-en="Bank loan<br>repaid by 2030">Préstamo bancario<br>amortizado en 2030</span></p>
+                        </div>
+                        <figure class="tarjeta tarjeta--clara grafico" data-anim="sube" style="--d:5">
+                            <figcaption>
+                                <b data-en="Booking volume and net profit">Volumen de reservas y resultado neto</b>
+                                <span class="leyenda"><i class="ley-vol"></i><span data-en="Volume">Volumen</span><i class="ley-res"></i><span data-en="Net profit">Resultado neto</span></span>
+                            </figcaption>
+                            <div class="barras" id="barras"></div>
+                            <p class="grafico-pie" id="grafico-pie" aria-live="polite" data-en="Expected volume growth: 15% a year · figures in euros">Crecimiento previsto del volumen: 15&nbsp;% anual · cifras en euros</p>
+                        </figure>
+                    </div>
+                    <div class="via-der">
+                        <div class="tarjeta tarjeta--clara gastos" data-anim="sube" style="--d:4">
+                            <b data-en="2027 cost structure: €166,368">Estructura de gastos 2027: 166.368&nbsp;€</b>
+                            <div class="gastos-barra">
+                                <span class="gastos-fijos" data-en="Fixed 74% · €123,321">Fijos 74&nbsp;% · 123.321&nbsp;€</span>
+                                <span class="gastos-var" data-en="Variable 26%">Variables 26&nbsp;%</span>
+                            </div>
+                            <p data-en="Staff: €87,360 (52.5%) · Marketing: €18,000 · Coworking: €15,000">Personal: 87.360&nbsp;€ (52,5&nbsp;%) · Marketing: 18.000&nbsp;€ · Coworking: 15.000&nbsp;€</p>
+                        </div>
+                        <div class="via-kpis">
+                            <p class="cifra" data-anim="pop" style="--d:6"><strong data-contar="5359">5.359</strong><span data-en="bookings/year: break-even point (87.7% of forecast volume)">reservas/año: punto muerto (87,7&nbsp;% del volumen previsto)</span><span class="medidor" style="--p:87.7" aria-hidden="true"><i></i></span></p>
+                            <p class="cifra" data-anim="pop" style="--d:7"><strong data-contar="30.06" data-dec="2" data-suf=" €">30,06&nbsp;€</strong><span data-en="average price per booking · 6,110 bookings in 2027">precio medio por reserva · 6.110 reservas en 2027</span></p>
+                            <p class="cifra cifra--oscura" data-anim="pop" style="--d:8"><strong data-contar="55771" data-suf=" €">55.771&nbsp;€</strong><span data-en="NPV at 5% (per financial plan)">VAN al 5&nbsp;% (según plan financiero)</span></p>
+                            <p class="cifra cifra--oscura" data-anim="pop" style="--d:9"><strong data-contar="66.5" data-dec="1" data-suf=" %">66,5&nbsp;%</strong><span data-en="IRR (per financial plan)">TIR (según plan financiero)</span></p>
+                        </div>
+                    </div>
+                </div>
+                <p class="banda banda--clara via-nota" data-anim="sube" style="--d:10" data-en="<strong>2027 volume: €183,660 (padel and tennis 79.5%).</strong> The plan records the total amount of bookings as sales; CeutaPlay's net commission income is <strong>[PENDING VALIDATION]</strong>, as are the NPV and IRR, calculated on fixed assets of €28,938.50."><strong>Volumen 2027: 183.660&nbsp;€ (pádel y tenis 79,5&nbsp;%).</strong> El plan registra como ventas el importe total de las reservas; el ingreso neto por comisión de CeutaPlay queda <strong>[PENDIENTE DE VALIDACIÓN]</strong>, igual que el VAN y la TIR, calculados sobre un inmovilizado de 28.938,50&nbsp;€.</p>
+            </div>
+            <span class="esc-num">14</span>
+        </section>
+
+        <!-- ===================== 15 · EQUIPO Y RSC ===================== -->
+        <section class="escena escena--papel" id="equipo" data-titulo="Equipo y RSC" data-en-titulo="Team and CSR">
+            <div class="esc-marco">
+                <span class="esc-pildora" data-en="Team and CSR">Equipo y RSC</span>
+                <header class="esc-cab">
+                    <img class="esc-logo" src="img/marca/logo.png" alt="CeutaPlay" width="200" height="101">
+                    <div class="esc-titulos">
+                        <h2 data-anim="sube" data-en="Team and social commitment">Equipo y compromiso social</h2>
+                        <p class="esc-sub manuscrita" data-anim="sube" style="--d:1" data-en="Limited company · four partners at 25%">Sociedad Limitada · cuatro socios al 25&nbsp;%</p>
+                    </div>
+                </header>
+                <div class="equipo">
+                    <div class="equipo-izq">
+                        <ul class="socios">
+                            <li class="tarjeta tarjeta--clara socio" data-anim="cromo" style="--d:2"><span class="inicial">LR</span><b>Lucía Roldán León</b><em data-en="Business admin. · 25%">ADE · 25&nbsp;%</em><strong data-en="Finance director and HR">Dirección financiera y RR. HH.</strong><span data-en="Finance · strategy">Finanzas · estrategia</span></li>
+                            <li class="tarjeta tarjeta--clara socio" data-anim="cromo" style="--d:3"><span class="inicial">NA</span><b>Nihad Ahmed Ahmed</b><em data-en="Business admin. · 25%">ADE · 25&nbsp;%</em><strong data-en="Operations, marketing and alliances">Operaciones, marketing y alianzas</strong><span data-en="Club acquisition">Captación de clubes</span></li>
+                            <li class="tarjeta tarjeta--clara socio socio--oliva" data-anim="cromo" style="--d:4"><span class="inicial">AG</span><b>Ana Granado González</b><em data-en="Computer science · 25%">Informática · 25&nbsp;%</em><strong data-en="Technology and data (CTO)">Tecnología y datos (CTO)</strong><span data-en="Backend · security">Backend · seguridad</span></li>
+                            <li class="tarjeta tarjeta--clara socio socio--oliva" data-anim="cromo" style="--d:5"><span class="inicial">JL</span><b>José Luis López López</b><em data-en="Computer science · 25%">Informática · 25&nbsp;%</em><strong data-en="Frontend, UX/UI and support">Frontend, UX/UI y soporte</strong><span data-en="Development · UX">Desarrollo · UX</span></li>
+                        </ul>
+                        <p class="banda banda--clara" data-anim="sube" style="--d:7" data-en="<strong>Flat structure:</strong> each partner leads their area and key decisions are made by all four. Year 1 with no permanent staff; afterwards, interns from the Ceuta Campus and a part-time technician."><strong>Estructura horizontal:</strong> cada socio lidera su área y las decisiones clave se toman entre los cuatro. Año 1 sin plantilla fija; después, becarios del Campus de Ceuta y un técnico a tiempo parcial.</p>
+                    </div>
+                    <aside class="tarjeta tarjeta--oscura rsc" data-anim="der" style="--d:5">
+                        <h3 data-en="Social responsibility">Responsabilidad social</h3>
+                        <ul>
+                            <li><svg class="pt-i"><use href="#i-heart-hand"/></svg><div><b data-en="Solidarity Court">Pista Solidaria</b><span data-en="Empty slots for social organisations">Turnos vacíos para entidades sociales</span></div><em data-en="SDG 10">ODS 10</em></li>
+                            <li><svg class="pt-i"><use href="#i-venus"/></svg><div><b data-en="Women's sport">Deporte femenino</b><span data-en="Support and equality campaigns">Campañas de apoyo e igualdad</span></div><em data-en="SDG 5">ODS 5</em></li>
+                            <li><svg class="pt-i"><use href="#i-school"/></svg><div><b data-en="School sport">Deporte escolar</b><span data-en="Tournaments and support with the ICD and the UGR">Torneos y apoyo con el ICD y la UGR</span></div><em data-en="SDG 3">ODS 3</em></li>
+                            <li><svg class="pt-i"><use href="#i-waves"/></svg><div><b data-en="Beach clean-ups">Limpieza de playas</b><span data-en="Two days a year with nautical schools">Dos jornadas al año con escuelas náuticas</span></div><em data-en="SDG 14">ODS 14</em></li>
+                            <li><svg class="pt-i"><use href="#i-access"/></svg><div><b data-en="Inclusive access">Acceso inclusivo</b><span data-en="Clear interface and last-minute prices">Interfaz clara y precios de última hora</span></div><em data-en="SDG 11">ODS 11</em></li>
+                            <li><svg class="pt-i"><use href="#i-store"/></svg><div><b data-en="Local business">Comercio local</b><span data-en="More income for Ceuta's clubs">Más ingresos para clubes de Ceuta</span></div><em data-en="SDG 8">ODS 8</em></li>
+                        </ul>
+                    </aside>
+                </div>
+                <p class="esc-final manuscrita" data-anim="sube" style="--d:9" data-en="Management + technology, rooted in Ceuta.">Gestión + tecnología, con raíces en Ceuta.</p>
+            </div>
+            <span class="esc-num">15</span>
+        </section>
+
+        <!-- ===================== 16 · HOJA DE RUTA ===================== -->
+        <section class="escena escena--papel" id="hoja-de-ruta" data-titulo="Hoja de ruta" data-en-titulo="Roadmap">
+            <div class="esc-marco">
+                <span class="esc-pildora" data-en="Future">Futuro</span>
+                <header class="esc-cab">
+                    <img class="esc-logo" src="img/marca/logo.png" alt="CeutaPlay" width="200" height="101">
+                    <div class="esc-titulos">
+                        <h2 data-anim="sube" data-en="Roadmap">Hoja de ruta</h2>
+                        <p class="esc-sub manuscrita" data-anim="sube" style="--d:1" data-en="From Ceuta to the Strait">De Ceuta al Estrecho</p>
+                    </div>
+                </header>
+                <div class="ruta">
+                    <div class="ruta-linea" aria-hidden="true"><span></span></div>
+                    <article class="tarjeta tarjeta--clara fase" data-anim="sube" style="--d:3"><span class="fase-n">1</span><h3><svg class="pt-i"><use href="#i-flag"/></svg><span data-en="Local validation">Validación local</span></h3><ul class="lista-puntos"><li data-en="Set up the SL">Constituir la SL</li><li data-en="Complete the MVP">Completar el MVP</li><li data-en="First pilot clubs">Primeros clubes piloto</li></ul></article>
+                    <article class="tarjeta tarjeta--clara fase" data-anim="sube" style="--d:6"><span class="fase-n">2</span><h3><svg class="pt-i"><use href="#i-trending"/></svg><span data-en="Consolidation">Consolidación</span></h3><ul class="lista-puntos"><li data-en="Launch in Ceuta">Lanzamiento en Ceuta</li><li data-en="Bookings, auctions, resale and directory">Reservas, subastas, reventa y directorio</li><li data-en="Add the nautical offer">Incorporar la oferta náutica</li></ul></article>
+                    <article class="tarjeta tarjeta--clara fase fase--oliva" data-anim="sube" style="--d:9"><span class="fase-n">3</span><h3><svg class="pt-i"><use href="#i-rocket"/></svg><span data-en="Expansion">Expansión</span></h3><ul class="lista-puntos"><li data-en="Management SaaS for clubs (years 2-3)">SaaS de gestión para clubes (años 2-3)</li><li data-en="Replication in Melilla and Campo de Gibraltar">Réplica en Melilla y Campo de Gibraltar</li></ul></article>
+                </div>
+                <div class="banda banda--oscura necesitamos" data-anim="sube" style="--d:11">
+                    <h3 data-en="What we need">Lo que necesitamos</h3>
+                    <ul>
+                        <li><svg class="pt-i"><use href="#i-handshake"/></svg><span data-en="Clubs willing to try it">Clubes dispuestos a probar</span></li>
+                        <li><svg class="pt-i"><use href="#i-server"/></svg><span data-en="A system that holds up in the first auction">Que el sistema aguante la primera subasta</span></li>
+                        <li><svg class="pt-i"><use href="#i-message-off"/></svg><span data-en="Booking that's easier than a WhatsApp">Que reservar sea más fácil que un WhatsApp</span></li>
+                        <li><svg class="pt-i"><use href="#i-landmark"/></svg><span data-en="Financial backing: €11,000 loan + €12,000 equity">Respaldo financiero: 11.000&nbsp;€ de préstamo + 12.000&nbsp;€ de capital propio</span></li>
+                    </ul>
+                </div>
+            </div>
+            <span class="esc-num">16</span>
+        </section>
+
+        <!-- ===================== 17 · CIERRE ===================== -->
+        <section class="escena escena--cierre" id="cierre" data-titulo="Gracias" data-en-titulo="Thank you">
+            <img class="pt-fondo" src="img/marca/ceuta-cierre.webp" alt="" aria-hidden="true" loading="lazy" data-paralaje="0.2">
+            <img class="pt-onda pt-onda--arriba" src="img/pitch/onda.webp" alt="" aria-hidden="true" loading="lazy">
+            <img class="pt-onda pt-onda--abajo" src="img/pitch/onda.webp" alt="" aria-hidden="true" loading="lazy">
+            <div class="esc-marco cierre">
+                <img class="cierre-logo" src="img/pitch/logo-pegatina.webp" alt="CeutaPlay" width="900" height="585" data-anim="pin" loading="lazy">
+                <blockquote class="cierre-frase" id="cierre-frase" data-en="«An empty court shouldn't be a lost opportunity»">«Una pista vacía no debería ser una oportunidad perdida»</blockquote>
+                <p class="cierre-claim" data-anim="sube" style="--d:8" data-en="CeutaPlay. Book. Play. Enjoy.">CeutaPlay. Reserva. Juega. Disfruta.</p>
+                <p class="cierre-gracias manuscrita" data-anim="sube" style="--d:10" data-en="Thank you very much!">¡Muchas gracias!</p>
+                <p class="cierre-nombres" data-anim="sube" style="--d:11">Lucía Roldán León · Nihad Ahmed Ahmed · Ana Granado González · José Luis López López</p>
+                <div class="cierre-qr" data-anim="der" style="--d:12">
+                    <img src="img/pitch/qr-web.svg" alt="Código QR a jossseluuu.github.io/TrabajoCEGE" data-en-alt="QR code to jossseluuu.github.io/TrabajoCEGE" width="164" height="164">
+                    <div>
+                        <b data-en="Scan it and try it">Escanéalo y pruébala</b>
+                        <span>jossseluuu.github.io/TrabajoCEGE</span>
+                        <a class="pt-cta" href="index.html" data-en="Book now →">Reserva ahora →</a>
+                    </div>
+                </div>
+            </div>
+            <a class="cierre-arriba" href="#portada" aria-label="Volver al principio" data-en-aria="Back to the start"><svg class="pt-i"><use href="#i-arrow-up"/></svg></a>
+        </section>
+    </main>
+
+    <!-- ===================== SIMULADOR DE PUJA ===================== -->
+    <dialog class="simulador" id="simulador" aria-labelledby="sim-titulo">
+        <form method="dialog" class="sim-cerrar-form"><button class="sim-cerrar" aria-label="Cerrar" data-en-aria="Close"><svg class="pt-i"><use href="#i-x"/></svg></button></form>
+        <header class="sim-cab">
+            <span class="sim-tipo">⚡ <span data-en="Last-minute auction · simulation">Subasta de última hora · simulación</span></span>
+            <h2 id="sim-titulo">Pádel La Marina · <span data-en="Court 2">Pista 2</span></h2>
+            <p class="sim-cuando"><span data-en="Today">Hoy</span> 20:00 – 21:00 · <span data-en="usual rate">tarifa habitual</span> <b id="sim-tarifa">40 CC</b></p>
+        </header>
+        <div class="sim-cuerpo">
+            <div class="sim-estado">
+                <div class="sim-precio">
+                    <span id="sim-precio-etq" data-en="Current price">Precio actual</span>
+                    <strong id="sim-precio">20 CC</strong>
+                    <span class="sim-ahorro" id="sim-ahorro"></span>
+                </div>
+                <div class="sim-reloj">
+                    <span data-en="Closes in">Cierra en</span>
+                    <strong id="sim-reloj">45 min</strong>
+                    <span class="sim-reloj-barra" aria-hidden="true"><i id="sim-reloj-barra"></i></span>
+                    <small data-en="Accelerated time: 1 s = 1 min">Tiempo acelerado: 1 s = 1 min</small>
+                </div>
+            </div>
+            <div class="sim-pujar" id="sim-pujar-zona">
+                <button type="button" class="sim-btn" id="sim-pujar"><span data-en="Bid">Pujar</span> <b id="sim-siguiente">20 CC</b></button>
+                <button type="button" class="sim-btn sim-btn--claro" id="sim-pujar-mas">+5 CC</button>
+            </div>
+            <ol class="sim-historial" id="sim-historial" aria-live="polite"></ol>
+            <div class="sim-final" id="sim-final" hidden>
+                <p class="sim-final-titulo" id="sim-final-titulo"></p>
+                <dl class="sim-liquidacion" id="sim-liquidacion"></dl>
+                <button type="button" class="sim-btn" id="sim-otra" data-en="Play again">Volver a jugar</button>
+            </div>
+        </div>
+        <ol class="sim-fases" id="sim-fases" aria-hidden="true">
+            <li class="hecha" data-en="Free slot">Turno libre</li>
+            <li class="hecha" data-en="12 h before">12 h antes</li>
+            <li class="hecha" data-en="Starts at 50%">Salida 50&nbsp;%</li>
+            <li data-en="Bids">Pujas</li>
+            <li data-en="Award">Adjudicación</li>
+            <li data-en="Settlement">Liquidación</li>
+        </ol>
+    </dialog>
+</body>
+</html>
